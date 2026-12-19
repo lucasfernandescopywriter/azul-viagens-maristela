@@ -3,8 +3,6 @@
   const counterEl = document.getElementById("slide-counter");
   const prevBtn = document.getElementById("btn-prev");
   const nextBtn = document.getElementById("btn-next");
-  const ov = document.getElementById("overview");
-  const ovGrid = document.getElementById("ov-grid");
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
 
@@ -16,38 +14,15 @@
     if (counterEl) {
       counterEl.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     }
-    if (ovGrid) {
-      ovGrid.querySelectorAll(".ov-item").forEach((item, i) => {
-        item.classList.toggle("current", i === current);
-      });
-    }
-  }
-
-  if (ovGrid) {
-    slides.forEach((s, i) => {
-      const title = s.getAttribute("data-title") || `Slide ${i + 1}`;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ov-item";
-      btn.innerHTML = `<span>${String(i + 1).padStart(2, "0")}</span><strong>${title}</strong>`;
-      btn.addEventListener("click", () => {
-        render(i);
-        ov.classList.remove("open");
-      });
-      ovGrid.appendChild(btn);
-    });
   }
 
   prevBtn?.addEventListener("click", () => render(current - 1));
   nextBtn?.addEventListener("click", () => render(current + 1));
 
-  document.getElementById("btn-overview")?.addEventListener("click", () => ov.classList.toggle("open"));
-  document.getElementById("btn-close-ov")?.addEventListener("click", () => ov.classList.remove("open"));
   document.getElementById("btn-full")?.addEventListener("click", () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
   });
-  document.getElementById("btn-pdf")?.addEventListener("click", () => window.print());
 
   document.addEventListener("keydown", (e) => {
     if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
@@ -58,10 +33,7 @@
       if (e.key === "Escape") lightbox.classList.remove("open");
       return;
     }
-    if (e.key === "g" || e.key === "G") { ov?.classList.toggle("open"); return; }
     if (e.key === "f" || e.key === "F") { document.getElementById("btn-full")?.click(); return; }
-    if (e.key === "Escape") { ov?.classList.remove("open"); return; }
-    if (ov?.classList.contains("open")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") render(current + 1);
     if (e.key === "ArrowLeft" || e.key === "PageUp") render(current - 1);
   });
@@ -130,11 +102,29 @@
     }
   }
 
+  const waPresence = document.getElementById("wa-presence");
+  const checksSvg = `<svg width="15" height="10" viewBox="0 0 16 11" aria-hidden="true"><path d="M11.07 1.38L4.94 7.51 2.22 4.79 1.16 5.85 4.94 9.63 12.13 2.44 11.07 1.38zm3.77 0L8.71 7.51 7.98 6.78 6.92 7.84 8.71 9.63 15.9 2.44 14.84 1.38z" fill="#53BDEB"/></svg>`;
+
+  function nowTime() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
   function addBubble(text, cls) {
     if (!chatBox) return;
     const div = document.createElement("div");
     div.className = `msg ${cls}`;
-    div.textContent = text;
+    const span = document.createElement("span");
+    span.textContent = text;
+    div.appendChild(span);
+
+    if (cls !== "typing") {
+      const meta = document.createElement("span");
+      meta.className = "msg-meta";
+      meta.innerHTML = `${nowTime()}${cls === "user" ? checksSvg : ""}`;
+      div.appendChild(meta);
+    }
+
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
     return div;
@@ -142,9 +132,10 @@
 
   function resetChat() {
     state = { destino: null, periodo: null, adultos: null, criancas: null, estilo: null, askedStyle: false };
+    if (waPresence) waPresence.textContent = "online";
     if (chatBox) {
       chatBox.innerHTML = "";
-      addBubble("Olá! Aqui é do atendimento da Azul Viagens Matão. Você já tem algum destino ou feriado em mente para cotarmos agora?", "agent");
+      addBubble("Oi! Aqui é da Azul Viagens Matão. Você já tem algum destino ou feriado em mente para cotarmos agora?", "agent");
     }
     syncCRM();
   }
@@ -250,12 +241,16 @@
     parseUserMessage(clean);
     syncCRM();
 
-    const typingEl = addBubble("Azul Viagens digitando...", "typing");
+    if (waPresence) waPresence.textContent = "digitando...";
+    const typingEl = addBubble("digitando...", "typing");
     setTimeout(() => {
       typingEl?.remove();
       const replies = buildReply(clean);
       replies.forEach((msg, i) => {
-        setTimeout(() => addBubble(msg, "agent"), i * 420);
+        setTimeout(() => {
+          addBubble(msg, "agent");
+          if (i === replies.length - 1 && waPresence) waPresence.textContent = "online";
+        }, i * 420);
       });
     }, 520);
   }
