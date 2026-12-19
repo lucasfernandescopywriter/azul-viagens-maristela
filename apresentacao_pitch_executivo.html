@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Azul Viagens Matão · Diagnóstico &amp; Arquitetura Comercial — Lucas Fernandes</title>
+  <title>Azul Viagens · Estrutura Comercial &amp; Atendimento — Lucas Fernandes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,97 +14,119 @@
   <main class="deck-viewport">
 
     <!-- ===============================================================
-         SLIDE 01 · CAPA CONVERSACIONAL (KURE × QUADRO BRANCO)
+         SLIDE 01 · CAPA MINIMALISTA COM LOGO VETORIZADA AZUL VIAGENS
          =============================================================== -->
-    <section class="slide active" data-title="Capa · O Problema & A Proposta">
+    <section class="slide active" data-title="Capa · Visão Geral">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> AZUL VIAGENS MATÃO · MARISTELA</span>
-        <span>REUNIÃO ESTRATÉGICA · LUCAS FERNANDES</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Estrutura Comercial · Lucas Fernandes</span>
       </div>
 
       <div class="slide-body">
         <div class="split-2col">
           <div class="copy-col">
-            <span class="kicker-pill">Diagnóstico sob medida · Loja Nova Matão</span>
+            <span class="eyebrow">Atendimento &amp; Aquisição para Turismo</span>
             <h1 class="headline">
-              Como parar de perder cotações no WhatsApp e transformar a loja numa <span class="serif-accent">máquina previsível</span> sem contratar outra vendedora CLT.
+              Como parar de perder cotações no WhatsApp e transformar a loja numa <span class="serif-accent">operação previsível</span> sem contratar outra CLT.
             </h1>
             <p class="lead">
-              Um plano prático de 14 a 21 dias que une pesquisa de público, página própria da loja, triagem inteligente em segundos no WhatsApp e rotina de conteúdo para você só sentar na frente de quem já quer emitir.
+              Pesquisa de público, página própria para filtrar o pedido antes do clique, atendente inteligente no WhatsApp em segundos e CRM organizado para você só entrar quando a viagem já estiver pronta para emitir.
             </p>
+            <div style="padding-top: 6px;">
+              <a class="action-link subtle" href="./site/index.html" target="_blank" rel="noopener noreferrer">
+                Abrir protótipo do site da loja ↗
+              </a>
+            </div>
           </div>
 
-          <div class="board-card" style="padding: 26px 22px;">
-            <svg viewBox="0 0 460 320" width="100%" aria-label="Mapa mental central da operação Azul Viagens Matão">
-              <path d="M135,55 C205,55 215,160 285,160" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 4"/>
-              <path d="M135,125 C200,125 215,160 285,160" fill="none" stroke="#0284C7" stroke-width="2"/>
-              <path d="M135,195 C200,195 215,160 285,160" fill="none" stroke="#16A34A" stroke-width="2"/>
-              <path d="M135,265 C205,265 215,160 285,160" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <svg viewBox="0 0 460 320" width="100%" aria-label="Estrutura em quatro frentes convergindo para a venda">
+            <path d="M148,54 C215,54 225,160 288,160" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M148,125 C215,125 225,160 288,160" fill="none" stroke="#0077B6" stroke-width="1.8"/>
+            <path d="M148,196 C215,196 225,160 288,160" fill="none" stroke="#09090B" stroke-width="1.8"/>
+            <path d="M148,266 C215,266 225,160 288,160" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
 
-              <rect x="14" y="34" width="128" height="42" rx="6" fill="#E0F2FE" stroke="#7DD3FC"/>
-              <text x="78" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#0C4A6E">Google &amp; Anúncios</text>
-              <text x="78" y="67" text-anchor="middle" font-size="10" fill="#0369A1">Busca local em Matão</text>
+            <rect x="8" y="34" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+            <text x="78" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#09090B">Google &amp; Anúncios</text>
+            <text x="78" y="65" text-anchor="middle" font-size="9.5" fill="#71717A">Demanda local</text>
 
-              <rect x="14" y="104" width="128" height="42" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="78" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#09090B">Página + Conteúdo</text>
-              <text x="78" y="137" text-anchor="middle" font-size="10" fill="#52525B">Filtra antes do clique</text>
+            <rect x="8" y="105" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#0077B6" stroke-width="1.3"/>
+            <text x="78" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#041E42">Página + Conteúdo</text>
+            <text x="78" y="136" text-anchor="middle" font-size="9.5" fill="#52525B">Filtra antes da msg</text>
 
-              <rect x="14" y="174" width="128" height="42" rx="6" fill="#DCFCE7" stroke="#86EFAC"/>
-              <text x="78" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">Atendente IA 24/7</text>
-              <text x="78" y="207" text-anchor="middle" font-size="10" fill="#166534">Coleta datas &amp; crianças</text>
+            <rect x="8" y="176" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#09090B" stroke-width="1.3"/>
+            <text x="78" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#09090B">Agente IA WhatsApp</text>
+            <text x="78" y="207" text-anchor="middle" font-size="9.5" fill="#52525B">Triagem em segundos</text>
 
-              <rect x="14" y="244" width="128" height="42" rx="6" fill="#FEF9C3" stroke="#FDE047"/>
-              <text x="78" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#713F12">CRM + Pós-Venda</text>
-              <text x="78" y="277" text-anchor="middle" font-size="10" fill="#854D0E">Reativa base antiga</text>
+            <rect x="8" y="246" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+            <text x="78" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#09090B">CRM &amp; Reativação</text>
+            <text x="78" y="277" text-anchor="middle" font-size="9.5" fill="#71717A">Carteira e pós-venda</text>
 
-              <circle cx="358" cy="160" r="68" fill="#0F172A" stroke="#0284C7" stroke-width="2.5"/>
-              <circle cx="358" cy="160" r="78" fill="none" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 4"/>
-              <text x="358" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Maristela</text>
-              <text x="358" y="168" text-anchor="middle" font-size="11" fill="#7DD3FC">Só recebe ficha</text>
-              <text x="358" y="183" text-anchor="middle" font-size="11" fill="#7DD3FC">pronta pra emitir</text>
-            </svg>
-          </div>
+            <circle cx="358" cy="160" r="66" fill="#09090B"/>
+            <circle cx="358" cy="160" r="76" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="358" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Maristela</text>
+            <text x="358" y="168" text-anchor="middle" font-size="10.5" fill="#D4D4D8">Recebe a ficha</text>
+            <text x="358" y="182" text-anchor="middle" font-size="10.5" fill="#D4D4D8">pronta para emitir</text>
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
-         SLIDE 02 · QUEM TÁ COM VOCÊ (MINHA HISTÓRIA + PROXIMIDADE)
+         SLIDE 02 · QUEM CONDUZ O PROJETO (HISTÓRIA + BASE REAL)
          =============================================================== -->
-    <section class="slide" data-title="Minha História & Por que Aqui">
+    <section class="slide" data-title="Quem Conduz o Projeto">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> QUEM CONDUZ O PROJETO</span>
-        <span>EXPERIÊNCIA REAL · RUA DE TRÁS</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">História &amp; Experiência Prática</span>
       </div>
 
       <div class="slide-body">
         <div class="split-2col">
           <div class="copy-col">
-            <span class="kicker-pill">Bastidores &amp; Visão de Negócio</span>
+            <span class="eyebrow">Por que eu entendo o seu balcão</span>
             <h2 class="headline-md">
-              Não sou vendedor de robô pronto. Junto <span class="serif-accent">copy, tráfego e tecnologia</span> numa mão só.
+              Uno <span class="serif-accent">copy, tráfego pago e tecnologia</span> numa execução só, perto de você.
             </h2>
             <p class="lead">
-              Empreendo nos bastidores do digital há vários anos em operações próprias, coproduções e negócios locais. E como moro literalmente na rua de trás da sua loja e quase vim trabalhar no seu balcão, eu já conheço a dor real de quem atende pacote todo dia.
+              Empreendo nos bastidores do digital há vários anos entre negócios locais, infoprodutos e coproduções. Como moro na rua de trás da agência e já conversamos pessoalmente antes sobre a vaga de vendas, conheço de perto a rotina de orçamento acumulado no celular.
             </p>
-            <div class="postit blue">
-              <strong>Por que desenhei esse projeto aqui pra Matão</strong>
-              Transformar a Azul Viagens Matão no meu Case Piloto de turismo de perto, validando tudo com você na loja e reabrindo a visão estratégica que você e seu marido comentaram antes.
-            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55;">
+              Em vez de você contratar um cara pro site, outra agência pros anúncios e uma ferramenta solta pro WhatsApp que nunca se conversam, eu amarro todas as pontas até a ficha pronta de venda.
+            </p>
           </div>
 
-          <div style="display: grid; gap: 14px;">
-            <div class="postit yellow">
-              <strong>01 · Copywriting &amp; Narrativa de Venda</strong>
-              Pesquisa profunda de público, roteiros de vídeo, anúncios e scripts que fazem a família de Matão sentir confiança antes de mandar mensagem.
+          <div class="clean-list">
+            <div class="clean-row">
+              <span class="clean-num">01</span>
+              <div>
+                <strong>Copywriting &amp; Pesquisa de Público</strong>
+                <span>Leitura real do que trava famílias e casais da região na hora de escolher pacote, roteiro e seguro.</span>
+              </div>
             </div>
-            <div class="postit green">
-              <strong>02 · Tráfego Pago Local (Google &amp; Meta)</strong>
-              Vivência real em campanhas regionais buscando o menor custo por conversa qualificada no WhatsApp, sem queimar verba com clique curioso.
+            <div class="clean-row">
+              <span class="clean-num">02</span>
+              <div>
+                <strong>Tráfego Pago Local (Meta &amp; Google Ads)</strong>
+                <span>Estruturação de campanhas regionais buscando conversa qualificada com custo previsível no WhatsApp.</span>
+              </div>
             </div>
-            <div class="board-card">
-              <strong style="display:block; font-size: 13.5px; margin-bottom: 4px;">03 · Páginas, CRM &amp; Agentes de IA Próprios</strong>
-              <span style="font-size: 13px; color: var(--ink-2);">Desenvolvo páginas sob medida e configuro atendimento humanizado integrado ao WhatsApp para você não depender de três fornecedores que não se falam.</span>
+            <div class="clean-row">
+              <span class="clean-num">03</span>
+              <div>
+                <strong>Páginas, CRM &amp; Agentes de IA</strong>
+                <span>Construção de sites de entrada, pipeline organizado e atendente inteligente treinada nas regras reais da loja.</span>
+              </div>
+            </div>
+            <div class="clean-row">
+              <span class="clean-num">04</span>
+              <div>
+                <strong>Acompanhamento Presencial de Perto</strong>
+                <span>Projeto desenhado aqui na cidade para rodar como referência real do setor de turismo.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -112,213 +134,246 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 03 · PROVAS REAIS DE QUEM JÁ EXECUTOU (SEUS PRINTS DO MIRO)
+         SLIDE 03 · PROVAS SOCIAIS DIRETAS SOBRE O QUADRO (SEM CARDS!)
          =============================================================== -->
     <section class="slide" data-title="Provas Reais & Resultados">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> HISTÓRICO COMPROVADO</span>
-        <span>CLIQUE EM QUALQUER PRINT PARA AMPLIAR</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Histórico Real · Clique na imagem para ampliar</span>
       </div>
 
       <div class="slide-body">
         <div class="full-col">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
-            <div>
-              <h2 class="headline-md">Bastidores reais de <span class="serif-green">vendas, leads e audiência</span></h2>
-            </div>
+            <h2 class="headline-md">Resultados reais de clientes e operações</h2>
             <div class="proof-tabs" role="tablist">
-              <button type="button" class="proof-tab active" data-tab="tab-vendas">Vendas no WhatsApp (3)</button>
+              <button type="button" class="proof-tab active" data-tab="tab-vendas">Fechamentos no WhatsApp</button>
               <button type="button" class="proof-tab" data-tab="tab-ads">Tráfego &amp; Custo por Lead</button>
-              <button type="button" class="proof-tab" data-tab="tab-ig">Coproduções de Marca (3)</button>
+              <button type="button" class="proof-tab" data-tab="tab-ig">Coproduções de Perfil</button>
             </div>
           </div>
 
           <div class="proof-pane active" id="tab-vendas">
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_wa_678k_contratos.jpg" alt="Print WhatsApp de 23 contratos fechados totalizando R$ 678.990">
-              </div>
-              <div class="proof-cap">
-                <strong>23 contratos · R$ 678.990 fechados</strong>
-                Campanhas direcionando direto para WhatsApp e formulário (R$ 17.500 investidos em 9 meses · 176 leads trabalhados).
-              </div>
-            </div>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_wa_678k_contratos.png" alt="Print de 23 contratos fechados totalizando R$ 678.993 via campanhas de WhatsApp">
+              <figcaption class="proof-cap">
+                <strong>23 contratos · R$ 678.993 em vendas</strong>
+                Retorno de campanhas levando direto para atendimento no WhatsApp e formulário (R$ 17.500 investidos no período).
+              </figcaption>
+            </figure>
 
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_wa_9_sistemas_34k.jpg" alt="Print WhatsApp cliente Vanusa com 9 sistemas a R$ 34.990">
-              </div>
-              <div class="proof-cap">
-                <strong>9 fechamentos · Ticket R$ 34.990</strong>
-                Retorno direto no WhatsApp com mais 20 oportunidades quentes sendo trabalhadas na base.
-              </div>
-            </div>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_wa_9_sistemas_34k.png" alt="Print WhatsApp com 9 fechamentos a ticket médio de R$ 34.990">
+              <figcaption class="proof-cap">
+                <strong>9 fechamentos · Ticket médio R$ 34.990</strong>
+                Mais cerca de 20 leads em negociação ativa no mesmo funil.
+              </figcaption>
+            </figure>
 
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_wa_4_vendas.jpg" alt="Print WhatsApp cliente pedindo para pausar campanha após 4 vendas">
-              </div>
-              <div class="proof-cap">
-                <strong>Campanha pausada por excesso de demanda</strong>
-                Cliente pediu pausa nas campanhas após fechar 4 vendas seguidas para conseguir atender todo mundo com calma.
-              </div>
-            </div>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_wa_4_vendas.png" alt="Print WhatsApp cliente pedindo pausa na campanha após 4 vendas">
+              <figcaption class="proof-cap">
+                <strong>Campanha pausada por volume de pedidos</strong>
+                Cliente pediu pausa após fechar 4 vendas para conseguir atender os interessados chegando.
+              </figcaption>
+            </figure>
           </div>
 
           <div class="proof-pane two-col" id="tab-ads">
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap" style="height: 290px;">
-                <img src="./assets/prova_meta_ads_143k.jpg" alt="Gerenciador de Anúncios Meta mostrando R$ 3,35 por conversa no WhatsApp">
-              </div>
-              <div class="proof-cap">
-                <strong>143.050 pessoas alcançadas · R$ 3,35 por conversa no WhatsApp</strong>
-                Histórico real de conta local/comercial com R$ 3.495,77 investidos gerando centenas de conversas e cadastros qualificados.
-              </div>
-            </div>
-            <div class="board-card" style="display: flex; flex-direction: column; justify-content: center; gap: 14px;">
-              <span class="kicker-pill">Por que isso importa pra loja</span>
-              <p class="lead" style="font-size: 15px;">
-                Quando a oferta e a triagem estão alinhadas antes do clique, você não precisa de verba gigante em Matão para colocar famílias pedindo orçamento todos os dias no WhatsApp da Azul Viagens.
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_meta_ads_143k.png" style="max-height: 330px;" alt="Gerenciador Meta Ads com 143.050 pessoas alcançadas e conversas a R$ 3,35">
+              <figcaption class="proof-cap">
+                <strong>143.050 pessoas alcançadas · Conversa no WhatsApp a R$ 3,35 · Cadastros a R$ 10,41</strong>
+                R$ 3.495,77 investidos gerando fluxo contínuo de atendimentos e formulários.
+              </figcaption>
+            </figure>
+            <div style="border-left: 2px solid var(--ink); padding-left: 20px;">
+              <strong style="display: block; font-size: 16px; margin-bottom: 8px;">Por que isso importa aqui</strong>
+              <p class="lead" style="font-size: 14.5px;">
+                Trazer conversa barata no WhatsApp não resolve sozinho. Quando há um fluxo rápido para acolher, qualificar e passar o pedido organizado, cada real investido rende muito mais.
               </p>
-              <div class="postit green">
-                <strong>Regra do Jogo:</strong>
-                Conversa barata só vira venda se alguém atender em segundos. Sem processo no WhatsApp, o anúncio só entope o celular.
-              </div>
             </div>
           </div>
 
           <div class="proof-pane" id="tab-ig">
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_ig_taene.png" alt="Antes e Depois Instagram Taene Zaremba de 3.745 para 415 mil seguidores">
-              </div>
-              <div class="proof-cap">
-                <strong>Coprodução: 3.745 → 415 mil seguidores</strong>
-                Posicionamento e narrativa visual que transformaram um perfil de serviço local em autoridade nacional.
-              </div>
-            </div>
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_ig_mikelini.png" alt="Antes e Depois Instagram Mikelini Takino de 1.376 para 702 mil seguidores">
-              </div>
-              <div class="proof-cap">
-                <strong>Coprodução: 1.376 → 702 mil seguidores</strong>
-                Clareza de bio, linha editorial consistente e direcionamento claro pro link de entrada.
-              </div>
-            </div>
-            <div class="proof-box" data-zoom>
-              <div class="proof-img-wrap">
-                <img src="./assets/prova_ig_raquel.png" alt="Antes e Depois Instagram Raquel Sucena de 4 para 364 mil seguidores">
-              </div>
-              <div class="proof-cap">
-                <strong>Coprodução: 4 → 364 mil seguidores</strong>
-                Construção de audiência do zero com formato orgânico pensado para virar cliente.
-              </div>
-            </div>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_ig_taene.png" alt="Antes e Depois perfil Taene Zaremba de 3.745 para 415 mil seguidores">
+              <figcaption class="proof-cap">
+                <strong>3.745 → 415 mil seguidores (Coprodução)</strong>
+                Posicionamento e linha editorial de serviço local.
+              </figcaption>
+            </figure>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_ig_mikelini.png" alt="Antes e Depois perfil Mikelini Takino de 1.376 para 702 mil seguidores">
+              <figcaption class="proof-cap">
+                <strong>1.376 → 702 mil seguidores (Coprodução)</strong>
+                Narrativa clara direcionando audiência para link de contato.
+              </figcaption>
+            </figure>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_ig_raquel.png" alt="Antes e Depois perfil Raquel Sucena de 4 para 364 mil seguidores">
+              <figcaption class="proof-cap">
+                <strong>4 → 364 mil seguidores (Coprodução)</strong>
+                Construção de canal do zero com foco em conversão.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
-         SLIDE 04 · ANÁLISE PERSONALIZADA DA AZUL VIAGENS MATÃO HOJE
+         SLIDE 04 · VOCÊ ESTÁ PERDENDO CLIENTES AQUI (GOOGLE + SITE PROTÓTIPO)
          =============================================================== -->
-    <section class="slide" data-title="Raio-X Azul Viagens Matão">
+    <section class="slide" data-title="Onde Você Perde Clientes Hoje">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> DIAGNÓSTICO REAL · MATÃO/SP</span>
-        <span>DADOS PUXADOS HOJE NO GOOGLE MAPS &amp; GOOGLE ADS</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Auditoria Real em Matão/SP</span>
       </div>
 
       <div class="slide-body">
         <div class="split-wide">
           <div class="copy-col">
-            <span class="kicker-pill">Auditoria da Loja Hoje</span>
+            <span class="eyebrow">O que acontece quando alguém pesquisa viagem hoje</span>
             <h2 class="headline-md">
-              A nota 5,0 você já conquistou. Mas hoje tem <span class="serif-red">dois furos visíveis</span> no Google.
+              Você está perdendo <span class="serif-red">clientes prontos</span> em dois pontos simples.
             </h2>
-            <div class="bullet-stack">
-              <div class="bullet-item">
-                <span class="b-dot red"></span>
-                <span><strong>Sem site conectado no Maps:</strong> a ficha da loja aparece sem botão de website (<em>"Adicionar website"</em>), perdendo quem pesquisa <strong>"azul viagens"</strong> (100 a 1 mil buscas/mês aqui em Matão) pro portal nacional.</span>
+
+            <div class="clean-list">
+              <div class="clean-row">
+                <span class="clean-num" style="color: var(--red-subtle);">01</span>
+                <div>
+                  <strong>Sem site próprio no Google Maps (apenas "Adicionar website")</strong>
+                  <span>Na cidade existem de 100 a 1 mil buscas mensais pelo termo "azul viagens" (além de 100 a 1 mil por "passagem aérea"). Sem site na ficha, muita gente cai no portal nacional que nem mostra a loja de Matão.</span>
+                </div>
               </div>
-              <div class="bullet-item">
-                <span class="b-dot red"></span>
-                <span><strong>Sem loja aberta à noite, sábado à tarde e domingo:</strong> quando a família senta no sofá pra planejar férias, encontra <em>Fechado</em> e zero pré-atendimento no WhatsApp (16) 99715-2302.</span>
+              <div class="clean-row">
+                <span class="clean-num" style="color: var(--red-subtle);">02</span>
+                <div>
+                  <strong>Sem atendimento à noite, sábado à tarde e domingo</strong>
+                  <span>A nota 5,0 ★ está ótima, mas a ficha mostra "Fechado" fora do horário comercial e ninguém filtra pedidos até segunda de manhã.</span>
+                </div>
               </div>
-              <div class="bullet-item">
-                <span class="b-dot green"></span>
-                <span><strong>Oportunidade rara em Matão:</strong> <strong>ZERO concorrentes</strong> locais estão anunciando no Google Ads para <em>"agência de viagens matão"</em>, e o clique em <em>"azul viagens"</em> na cidade custa entre <strong>R$ 0,20 e R$ 2,52</strong>.</span>
+              <div class="clean-row">
+                <span class="clean-num" style="color: var(--green-subtle);">03</span>
+                <div>
+                  <strong>Zero concorrentes locais anunciando para agência em Matão</strong>
+                  <span>O clique em "azul viagens" na cidade gira entre R$ 0,20 e R$ 2,52 no Google Ads. Terreno livre para aparecer na frente.</span>
+                </div>
               </div>
+            </div>
+
+            <div>
+              <a class="action-link" href="./site/index.html" target="_blank" rel="noopener noreferrer">
+                Ver protótipo do site próprio já montado para a loja ↗
+              </a>
             </div>
           </div>
 
-          <div style="display: grid; gap: 12px;">
-            <div class="proof-box" data-zoom style="padding: 10px;">
-              <div class="proof-img-wrap" style="height: 205px;">
-                <img src="./assets/prova_maps_azul_matao.png" alt="Ficha Google Maps Azul Viagens Matão sem botão de site">
-              </div>
-              <div class="proof-cap">
-                <strong>Google Maps hoje: 5,0 ★ (22 avaliações) · Sem botão de Site · Fechado fora do horário comercial</strong>
-              </div>
-            </div>
-            <div class="proof-box" data-zoom style="padding: 10px;">
-              <div class="proof-img-wrap" style="height: 150px;">
-                <img src="./assets/prova_ads_matao_viagens.png" alt="Planejador de palavras-chave Matão SP para Azul Viagens e Passagem Aérea">
-              </div>
-              <div class="proof-cap">
-                <strong>Google Ads (Matão/SP): "azul viagens" 100–1 mil/mês · "passagem aérea" 100–1 mil/mês · "agência"/"pacote" 10–100/mês</strong>
-              </div>
-            </div>
+          <div style="display: grid; gap: 16px;">
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_maps_azul_matao.png" style="max-height: 220px;" alt="Ficha do Google Maps sem botão de site">
+              <figcaption class="proof-cap">
+                <strong>Google Maps: nota 5,0 ★ (22 avaliações), mas sem botão de Website e fechada à noite/domingo</strong>
+              </figcaption>
+            </figure>
+            <figure class="proof-figure" data-zoom>
+              <img src="./assets/prova_ads_matao_viagens.png" style="max-height: 165px;" alt="Volume de pesquisas em Matão no Google Ads">
+              <figcaption class="proof-cap">
+                <strong>Buscas reais em Matão: "azul viagens" 100–1 mil/mês · "passagem aérea" 100–1 mil/mês · "agência"/"pacote" 10–100/mês</strong>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
-         SLIDE 05 · REALIDADE ATUAL VS MODELO O.S.V. (BOARD PILARES)
+         SLIDE 05 · COMO FUNCIONA HOJE VS COM A NOVA ESTRUTURA (CLEAN)
          =============================================================== -->
-    <section class="slide" data-title="Modelo Atual vs Método O.S.V.">
+    <section class="slide" data-title="Hoje vs Nova Estrutura">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> O RALO SILENCIOSO NO BALCÃO</span>
-        <span>ORGANIZAR · SELECIONAR · VENDER</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Comparativo de Processo</span>
       </div>
 
       <div class="slide-body">
         <div class="full-col">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
             <div>
-              <h2 class="headline-md">O problema da loja não é falta de procura. <span class="serif-accent">É falta de filtro antes de você emitir.</span></h2>
+              <h2 class="headline-md">O gargalo não é falta de cliente. É <span class="serif-accent">atender todo mundo no braço</span> antes de filtrar.</h2>
             </div>
-            <div class="postit yellow" style="max-width: 390px;">
-              <strong>Pergunta sincera de balcão:</strong>
-              Quantas cotações chegam no celular enquanto você atende alguém na mesa e esfriam sem resposta rápida?
-            </div>
+            <p style="font-size: 13.5px; color: var(--ink-dim); max-width: 38ch;">
+              Quantos pedidos chegam enquanto você atende no balcão ou no fim de semana e esfriam antes da cotação?
+            </p>
           </div>
 
-          <div class="flow-board">
-            <div>
-              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--red-ink); font-weight: 700; display: block; margin-bottom: 10px;">
-                HOJE (MODELO TRADICIONAL — TUDO NO BRAÇO DA MARISTELA)
-              </span>
-              <div class="flow-row" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
-                <div class="flow-node" style="background: #F1F5F9; border: 1px solid #CBD5E1;">Status / Boca a boca<small>Busca no Google solta</small></div>
-                <div class="flow-node" style="background: var(--postit-red); border: 1px solid var(--postit-red-b);">WhatsApp entupido<small>Balcão ocupa seu tempo</small></div>
-                <div class="flow-node" style="background: var(--postit-red); border: 1px solid var(--postit-red-b);">Conversa longa (40 min)<small>Pergunta datas e filhos um a um</small></div>
-                <div class="flow-node" style="background: #FFFFFF; border: 1px solid #CBD5E1;">Cotação sai horas depois<small>À noite ou só segunda</small></div>
-                <div class="flow-node" style="background: #0F172A; color: #FCA5A5;">Silêncio / Compra fora<small>Cliente fecha na internet</small></div>
+          <div class="track-wrap">
+            <div class="track-line">
+              <span class="track-label">Hoje · Processo manual misturado</span>
+              <div class="track-nodes">
+                <div class="node-plain">
+                  <span class="node-step">01</span>
+                  <strong>Busca solta / Status</strong>
+                  <small>Link genérico de bio sem filtro prévio.</small>
+                </div>
+                <div class="node-plain">
+                  <span class="node-step">02</span>
+                  <strong>WhatsApp acumulado</strong>
+                  <small>Mensagens chegam juntas durante atendimento físico.</small>
+                </div>
+                <div class="node-plain loss">
+                  <span class="node-step">03 · GARGALO</span>
+                  <strong>40 min por triagem</strong>
+                  <small>Perguntar destino, datas e crianças um a um.</small>
+                </div>
+                <div class="node-plain loss">
+                  <span class="node-step">04 · DEMORA</span>
+                  <strong>Espera de horas / domingo</strong>
+                  <small>Cliente esfria enquanto aguarda retorno.</small>
+                </div>
+                <div class="node-plain dark">
+                  <span class="node-step" style="color: #FCA5A5;">05 · PERDA</span>
+                  <strong>Compra na internet</strong>
+                  <small>Fecha fora antes mesmo de você responder.</small>
+                </div>
               </div>
             </div>
 
-            <div style="border-top: 1px dashed var(--line-strong); padding-top: 18px;">
-              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--green-ink); font-weight: 700; display: block; margin-bottom: 10px;">
-                COM A ESTRUTURA NOVA (MÉTODO O.S.V. TURISMO — ORGANIZAR · SELECIONAR · VENDER)
-              </span>
-              <div class="flow-row" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
-                <div class="flow-node" style="background: var(--postit-blue); border: 1px solid var(--postit-blue-b);">Google + Conteúdo + Ads<small>Página própria Azul Matão</small></div>
-                <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">Atendente IA em segundos<small>24h inclusive sábado e domingo</small></div>
-                <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">Coleta inteligente Azul<small>Destino, datas, adultos e crianças</small></div>
-                <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b);">Ficha mastigada no CRM<small>Lead ciente da faixa em 10x</small></div>
-                <div class="flow-node" style="background: #14532D; color: #FFFFFF;">Maristela só emite &amp; fecha<small>Só entra quando vale a pena</small></div>
+            <div class="track-line" style="padding-top: 12px; border-top: 1px dashed var(--line-strong);">
+              <span class="track-label ok">Com a estrutura nova · Fluxo organizado</span>
+              <div class="track-nodes">
+                <div class="node-plain">
+                  <span class="node-step">01</span>
+                  <strong>Google + Site + Conteúdo</strong>
+                  <small>Cliente já escolhe pacote ou interesse antes.</small>
+                </div>
+                <div class="node-plain" style="border-color: var(--azul);">
+                  <span class="node-step" style="color: var(--azul);">02</span>
+                  <strong>Resposta em segundos</strong>
+                  <small>Atendimento 24h inclusive sábado à tarde e domingo.</small>
+                </div>
+                <div class="node-plain" style="border-color: var(--azul);">
+                  <span class="node-step" style="color: var(--azul);">03</span>
+                  <strong>Triagem inteligente</strong>
+                  <small>Colhe destino, datas, adultos e idade exata das crianças.</small>
+                </div>
+                <div class="node-plain">
+                  <span class="node-step">04</span>
+                  <strong>CRM atualizado sozinho</strong>
+                  <small>Ficha chega pronta com faixa estimada em 10x.</small>
+                </div>
+                <div class="node-plain dark" style="background: var(--azul-deep); border-color: var(--azul-deep);">
+                  <span class="node-step" style="color: #7DD3FC;">05 · FECHAMENTO</span>
+                  <strong>Você só emite &amp; fecha</strong>
+                  <small>Foco no balcão com cliente pronto para comprar.</small>
+                </div>
               </div>
             </div>
           </div>
@@ -327,129 +382,125 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 06 · OS 4 PILARES (TABELA MIRO CONECTADA A CAIXAS VERDES)
+         SLIDE 06 · NOSSA TESE & FASES DE CONSTRUÇÃO (DIRECT RESPONSE -> IA)
          =============================================================== -->
-    <section class="slide" data-title="Os 4 Pilares do Sistema">
+    <section class="slide" data-title="Nossa Tese & Fases">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> ARQUITETURA DOS 4 PILARES</span>
-        <span>ESTÉTICA MAPA MENTAL · ESTRUTURA COMPLETA</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Como Pensamos &amp; Construímos</span>
       </div>
 
       <div class="slide-body">
         <div class="full-col">
-          <h2 class="headline-md">Os 4 pilares conectados trabalhando juntos pela loja:</h2>
+          <div style="max-width: 78ch;">
+            <span class="eyebrow">A Tese Por Trás da Entrega</span>
+            <h2 class="headline-md" style="margin-top: 6px;">
+              Não colocamos IA solta para responder <span class="serif-accent">conversa fraca</span>. Primeiro estruturamos oferta e entrada; depois automatizamos.
+            </h2>
+            <p class="lead" style="margin-top: 8px; font-size: 15px;">
+              Se o anúncio e a página trazem curioso pedindo "qual o valor?" sem contexto, nenhuma automação fecha pacote. A engrenagem só funciona nessa ordem exata em 4 fases:
+            </p>
+          </div>
 
-          <div class="infinity-stage">
-            <table class="miro-table">
+          <div class="track-nodes" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">FASE 01 · BASE</span>
+              <strong>Pesquisa &amp; Oferta</strong>
+              <small>Levantamos os pacotes mais lucrativos da loja, dúvidas de famílias de Matão, regra infantil Azul e diferenciais contra sites avulsos.</small>
+            </div>
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">FASE 02 · ENTRADA</span>
+              <strong>Site, Google &amp; Narrativa</strong>
+              <small>Conectamos a página própria ao Google Maps e organizamos os roteiros/anúncios para atrair quem quer atendimento consultivo, não só passagem solta.</small>
+            </div>
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">FASE 03 · AGENTE</span>
+              <strong>Engenharia Conversacional</strong>
+              <small>O agente aprende a voz da loja: responde em frases curtas, pede o que importa sem interrogatório chato e já ancora parcela em 10x antes da emissão.</small>
+            </div>
+            <div class="node-plain dark">
+              <span class="node-step" style="color: #7DD3FC;">FASE 04 · ESCALA</span>
+              <strong>CRM &amp; Reativação</strong>
+              <small>Cada atendimento cria card automático para a Maristela fechar, acompanha quem ainda pensa e reativa clientes antigos em férias e feriados.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 07 · VISÃO PANORÂMICA (TABELA MINIMALISTA + CURVAS SVG)
+         =============================================================== -->
+    <section class="slide" data-title="Visão Panorâmica do Fluxo">
+      <div class="slide-top-bar">
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Arquitetura dos 4 Pilares</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <h2 class="headline-md">Como cada peça da estrutura se conecta:</h2>
+
+          <div class="arch-stage">
+            <table class="min-table">
               <thead>
                 <tr>
                   <th>Pilar</th>
-                  <th>O que entra</th>
-                  <th>Por que importa</th>
-                  <th>Resultado na loja</th>
+                  <th>O que é implementado</th>
+                  <th>Efeito direto na loja</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>1. Pesquisa, Google &amp; Página</td>
-                  <td>Estudo do público de Matão + Maps com botão de site + Página própria de cotação</td>
-                  <td>Quem busca <em>"azul viagens"</em> ou pacotes encontra sua loja, não um link genérico</td>
-                  <td>Mais pedidos certos entrando toda semana</td>
+                  <td>1. Presença &amp; Página</td>
+                  <td>Google Maps ajustado + Site da loja com pré-cotação por pacote</td>
+                  <td>Quem busca no Google encontra a unidade e chega filtrado</td>
                 </tr>
                 <tr>
-                  <td>2. Conteúdo &amp; Anúncios Locais</td>
-                  <td>Motor de roteiros p/ Reels + Anúncios segmentados em Matão e região (10x sem juros)</td>
-                  <td>Para de depender só do balcão de rua e do Status do WhatsApp</td>
-                  <td>Fluxo contínuo de famílias pedindo viagem</td>
+                  <td>2. Conteúdo &amp; Anúncios</td>
+                  <td>Roteiros reais pros destinos em alta + tráfego regional Matão</td>
+                  <td>Fluxo contínuo além de boca a boca e Status de WhatsApp</td>
                 </tr>
                 <tr>
-                  <td>3. IA de Atendimento 24/7</td>
-                  <td>Atendente humanizada no WhatsApp coletando destino, datas, crianças e documentos</td>
-                  <td>Acaba com fila de espera de horas, inclusive à noite e domingo</td>
-                  <td>Você não perde cliente por demora</td>
+                  <td>3. Agente IA WhatsApp</td>
+                  <td>Atendimento 24/7 na voz da loja coletando dados e idades</td>
+                  <td>Zero mensagem esfriando no vácuo à noite ou domingo</td>
                 </tr>
                 <tr>
-                  <td>4. CRM Integrado &amp; LTV</td>
-                  <td>Funil Kanban automático + pós-venda de retorno e reativação de feriados</td>
-                  <td>Substitui CRM solto de ~R$ 400/mês e resgata quem já viajou com você</td>
-                  <td>Venda previsível sem contratar outra CLT</td>
+                  <td>4. CRM &amp; Reativação</td>
+                  <td>Kanban automático + retorno pós-viagem + disparo de feriados</td>
+                  <td>Substitui CRM legado (~R$ 400/mês) e revende pra carteira</td>
                 </tr>
               </tbody>
             </table>
 
-            <svg class="bezier-bridge" viewBox="0 0 74 340" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,62 C36,62 38,44 74,44" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-              <path d="M0,145 C36,145 38,125 74,125" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-              <path d="M0,228 C36,228 38,215 74,215" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-              <path d="M0,305 C36,305 38,302 74,302" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+            <svg class="bezier-bridge" viewBox="0 0 64 310" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,58 C30,58 34,36 64,36" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+              <path d="M0,126 C30,126 34,112 64,112" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+              <path d="M0,196 C30,196 34,192 64,192" fill="none" stroke="#0077B6" stroke-width="1.7"/>
+              <path d="M0,268 C30,268 34,270 64,270" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
             </svg>
 
-            <div class="green-stack">
-              <div class="green-box">• GERA DEMANDA NA CIDADE<br>• AUTORIDADE NA BUSCA LOCAL</div>
-              <div class="green-box">• ATRAI FAMÍLIAS COM CAIXA<br>• QUALIFICA ANTES DO CLIQUE</div>
-              <div class="green-box">• RESPONDE EM SEGUNDOS 24/7<br>• COLETA IDADE DE CRIANÇAS AZUL<br>• RECOLHE DADOS E DOCUMENTOS</div>
-              <div class="green-box">• CORTA CRM SOLTO (~R$ 4.800/ANO)<br>• REATIVA CLIENTES ANTIGOS<br>• PREVISIBILIDADE PRO BALCÃO</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===============================================================
-         SLIDE 07 · MAPA EM POST-ITS (ARQUITETURA PONTA A PONTA)
-         =============================================================== -->
-    <section class="slide" data-title="Fluxo Completo em Post-its">
-      <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> VISÃO PANORÂMICA DO FLUXO</span>
-        <span>DO ANÚNCIO AO PÓS-VENDA</span>
-      </div>
-
-      <div class="slide-body">
-        <div class="full-col">
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
-            <h2 class="headline-md">Como cada lead percorre a esteira no <span class="serif-accent">dia a dia da loja</span>:</h2>
-          </div>
-
-          <div class="flow-board" style="padding: 28px 22px;">
-            <div class="flow-row">
-              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
-                1. Fontes Locais
-                <small>Google Maps, Ads &amp; Instagram da loja</small>
+            <div class="outcome-stack">
+              <div class="outcome-item">
+                <strong>Autoridade local capturada</strong>
+                Página própria ligada ao Maps converte busca em orçamento.
               </div>
-              <div class="flow-node" style="background: var(--postit-blue); border: 1px solid var(--postit-blue-b);">
-                2. Página Azul Matão
-                <small>Qualifica interesse por destino/pacote</small>
+              <div class="outcome-item">
+                <strong>Atração com intenção</strong>
+                Campanhas sazonais (Copa, Resorts, Feriadões) na cidade.
               </div>
-              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
-                3. Agente IA WhatsApp
-                <small>Acolhe em segundos sem parecer robô</small>
+              <div class="outcome-item">
+                <strong>Triagem fiel às regras Azul</strong>
+                Idade de crianças, datas e faixa em 10x antes da sua mão.
               </div>
-              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
-                4. Triagem + Docs
-                <small>Datas, adultos, crianças e dados do pacote</small>
-              </div>
-              <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b);">
-                5. CRM Kanban
-                <small>Ficha pronta cai direto na coluna certa</small>
-              </div>
-              <div class="flow-node" style="background: #0F172A; color: #FFFFFF;">
-                6. Maristela Fecha
-                <small>Só emite tarifa oficial &amp; fecha contrato</small>
-              </div>
-              <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b); font-size: 16px;">
-                $$
-                <small>Pacote fechado</small>
-              </div>
-            </div>
-
-            <div class="flow-sub">
-              <div class="postit blue">
-                <strong>Ramo A · Quem ainda tá pesquisando</strong>
-                Se o cliente pediu cotação mas não fechou no dia, o sistema faz follow-up educado automático para não deixar o orçamento morrer na conversa.
-              </div>
-              <div class="postit green">
-                <strong>Ramo B · Pós-Viagem &amp; Reativação de Carteira</strong>
-                Na volta da viagem: pede avaliação 5 estrelas pro Google Maps da loja e aciona quem viajou há 6–12 meses antes dos feriados e férias seguintes.
+              <div class="outcome-item">
+                <strong>Previsibilidade mensal</strong>
+                Histórico organizado e carteira antiga comprando de novo.
               </div>
             </div>
           </div>
@@ -458,103 +509,121 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 08 · SIMULAÇÃO AO VIVO WHATSAPP (3 PERFIS AZUL)
+         SLIDE 08 · SIMULAÇÃO AO VIVO — CONVERSE LIVREMENTE COM O AGENTE!
          =============================================================== -->
-    <section class="slide" data-title="Simulação Ao Vivo no WhatsApp">
+    <section class="slide" data-title="Simulação Ao Vivo · WhatsApp IA">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> NA PRÁTICA · ZERO CARA DE ROBÔ</span>
-        <span>CLIQUE NOS 3 PERFIS PARA TESTAR</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Teste Interativo · Digite Como Cliente</span>
       </div>
 
       <div class="slide-body">
-        <div class="wa-sim-grid">
-          <div class="copy-col">
-            <span class="kicker-pill">Linguagem Consultiva Real</span>
-            <h2 class="headline-md">Como o cliente conversa antes de chegar <span class="serif-accent">pronto</span> na sua mão.</h2>
-            <p class="lead" style="font-size: 14.5px;">
-              Mensagens curtas, sem emojis artificiais, aplicando regras da Azul (como idade exata das crianças para gratuidade) e ancorando o parcelamento em 10x antes da emissão.
-            </p>
-            <div class="wa-list">
-              <button type="button" class="wa-case-btn active" data-case="portoseguro">
-                <strong>1. Juliana · Porto Seguro com Criança (6 anos)</strong>
-                <span>Coleta regra infantil + perfil All Inclusive</span>
-              </button>
-              <button type="button" class="wa-case-btn" data-case="europa">
-                <strong>2. Roberto · Lua de Mel Paris &amp; Itália</strong>
-                <span>Roteiro personalizado · Casal em Setembro</span>
-              </button>
-              <button type="button" class="wa-case-btn" data-case="domingo">
-                <strong>3. Aline · Cruzeiro às 20h15 de Domingo</strong>
-                <span>Recupera cliente enquanto a loja tá fechada</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="wa-phone">
-            <div class="wa-head">
+        <div class="live-wa-grid">
+          <div class="wa-device">
+            <div class="wa-top">
               <div>
-                <strong id="wa-head-name">Juliana Mendes · Porto Seguro (Família)</strong>
-                <small id="wa-head-sub">Triagem completa com regra de criança Azul</small>
+                <strong>Atendimento Azul Viagens Matão</strong>
+                <small>Simulação ao vivo · Experimente conversar abaixo</small>
               </div>
-              <span style="font-family: var(--f-mono); font-size: 10px; background: rgba(255,255,255,0.16); padding: 3px 8px; border-radius: 99px;">ONLINE</span>
+              <button type="button" id="wa-reset" style="font-size: 11px; border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 99px; color: #fff;">
+                Reiniciar
+              </button>
             </div>
-            <div class="wa-chat" id="wa-chat-box"></div>
+
+            <div class="wa-messages" id="wa-messages"></div>
+
+            <div class="wa-quick-prompts">
+              <button type="button" class="wa-quick-btn" data-prompt="Quero cotar Vila Galé Alagoas em julho">Vila Galé Alagoas em julho</button>
+              <button type="button" class="wa-quick-btn" data-prompt="Vão 2 adultos e 1 criança de 6 anos, preferimos All Inclusive">2 adultos + criança 6 anos (All Inclusive)</button>
+              <button type="button" class="wa-quick-btn" data-prompt="Quero cotar Lua de Mel Europa em setembro para casal">Lua de Mel Europa em setembro</button>
+            </div>
+
+            <form class="wa-input-bar" id="wa-form">
+              <input id="wa-input" type="text" placeholder="Digite aqui como se fosse um cliente (destino, mês, pessoas)..." autocomplete="off">
+              <button type="submit">Enviar</button>
+            </form>
+          </div>
+
+          <div class="crm-sheet">
+            <div>
+              <span class="eyebrow">O Que Cai no CRM em Tempo Real</span>
+              <h3 style="font-size: 18px; margin-top: 6px; margin-bottom: 12px;">Ficha extraída da conversa</h3>
+
+              <div class="crm-field">
+                <span>Destino / Interesse</span>
+                <strong id="f-destino">Aguardando cliente</strong>
+              </div>
+              <div class="crm-field">
+                <span>Período</span>
+                <strong id="f-periodo">A definir</strong>
+              </div>
+              <div class="crm-field">
+                <span>Passageiros &amp; Crianças</span>
+                <strong id="f-pax">A levantar</strong>
+              </div>
+              <div class="crm-field">
+                <span>Perfil / Hospedagem</span>
+                <strong id="f-pref">Em triagem</strong>
+              </div>
+              <div class="crm-field" style="border-bottom: 0;">
+                <span>Status da Oportunidade</span>
+                <strong id="f-status" style="color: var(--azul);">Coletando dados</strong>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--line); padding-top: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5;">
+              <strong style="color: var(--ink); display: block; margin-bottom: 3px;">Por que isso funciona na loja:</strong>
+              Mensagens curtas sem emoji artificial e sem parecer robô. O agente coleta o que você precisa para cotar no sistema da Azul e só te aciona quando o cliente já está pronto.
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
-         SLIDE 09 · CRONOGRAMA EM 14 A 21 DIAS (4 MARCOS CLAROS)
+         SLIDE 09 · COMO O AGENTE OPERA & FASES DE ENTREGA (14 A 21 DIAS)
          =============================================================== -->
-    <section class="slide" data-title="Cronograma 14 a 21 Dias">
+    <section class="slide" data-title="Cronograma em 14 a 21 Dias">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> IMPLEMENTAÇÃO CHAVE NA MÃO</span>
-        <span>VOCÊ NÃO PARA O BALCÃO</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Entrega em 14 a 21 Dias · Sem Parar o Balcão</span>
       </div>
 
       <div class="slide-body">
         <div class="full-col">
-          <h2 class="headline-md">Como colocamos tudo rodando entre <span class="serif-accent">14 e 21 dias</span> com você aqui na loja:</h2>
+          <h2 class="headline-md">Como colocamos tudo no ar em <span class="serif-accent">4 marcos</span> sem você virar técnica:</h2>
 
-          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
-            <div class="board-card">
-              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 01 · DIAS 1–4</span>
-              <h3 style="font-size: 16px; margin: 8px 0;">Pesquisa, Oferta &amp; Google Maps</h3>
-              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
-                Call rápida de alinhamento de pacotes que dão mais margem + ajuste da ficha do Google Maps com site ligado e revisão das dores locais de Matão.
-              </p>
+          <div class="track-nodes" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">DIAS 1 A 4</span>
+              <strong>Pesquisa &amp; Google Maps</strong>
+              <small>Definimos os 3 pacotes com mais margem, conectamos a página ao Maps e estruturamos a base de respostas da loja.</small>
             </div>
-
-            <div class="board-card">
-              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 02 · DIAS 5–10</span>
-              <h3 style="font-size: 16px; margin: 8px 0;">Página Própria, Roteiros &amp; Ads</h3>
-              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
-                Criação da página de entrada da Azul Viagens Matão + roteiros iniciais de conteúdo orgânico + campanhas configuradas no Google/Meta na sua conta.
-              </p>
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">DIAS 5 A 10</span>
+              <strong>Página, Roteiros &amp; Ads</strong>
+              <small>Publicamos o site definitivo com pré-triagem, entregamos roteiros orgânicos e preparamos as campanhas na conta da loja.</small>
             </div>
-
-            <div class="board-card">
-              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 03 · DIAS 11–16</span>
-              <h3 style="font-size: 16px; margin: 8px 0;">Agente IA &amp; CRM no WhatsApp</h3>
-              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
-                Treinamento do agente com a voz e regras da loja (crianças, bagagem, 10x, documentos) ligado direto ao funil visual Kanban sem digitação manual.
-              </p>
+            <div class="node-plain">
+              <span class="node-step" style="color: var(--azul);">DIAS 11 A 16</span>
+              <strong>Agente IA &amp; CRM Integrado</strong>
+              <small>Treinamento da triagem com regras da Azul (crianças, bagagem, 10x) ligado ao Kanban automático do WhatsApp.</small>
             </div>
-
-            <div class="board-card dark">
-              <span style="font-family: var(--f-mono); font-size: 11px; color: #7DD3FC; font-weight: 600;">MARCO 04 · DIAS 17–21</span>
-              <h3 style="font-size: 16px; margin: 8px 0; color: #FFFFFF;">Testes Reais &amp; Calibragem na Loja</h3>
-              <p style="font-size: 13px; color: #CBD5E1; line-height: 1.48;">
-                Simulações comigo na sua frente ajustando cada resposta até a entrega oficial rodando, e mais acompanhamento próximo dos primeiros leads reais.
-              </p>
+            <div class="node-plain dark">
+              <span class="node-step" style="color: #7DD3FC;">DIAS 17 A 21</span>
+              <strong>Testes Reais &amp; Calibragem</strong>
+              <small>Testamos juntas aqui na loja antes de virar a chave e acompanhamos de perto os primeiros atendimentos reais.</small>
             </div>
           </div>
 
-          <div class="postit green" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div class="clean-row" style="border-top: 1px solid var(--line); grid-template-columns: 1fr;">
             <div>
-              <strong>Posse 100% sua desde o Dia 1:</strong>
-              Todas as contas, domínio, CRM, fluxos e conta de anúncios ficam no nome da Azul Viagens Matão. Você nunca fica refém de fornecedor.
+              <strong>Posse integral da Azul Viagens Matão desde o Dia 1</strong>
+              <span>Domínio, páginas, fluxos de IA, CRM e conta de anúncios ficam todos em nome da loja. Você nunca fica presa a plataforma proprietária de terceiro.</span>
             </div>
           </div>
         </div>
@@ -562,34 +631,36 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 10 · AS 2 PERGUNTAS ESCONDIDAS ANTES DO PREÇO (BOARD PILARES)
+         SLIDE 10 · AS 2 PERGUNTAS ANTES DO PREÇO (BOARD PILARES)
          =============================================================== -->
     <section class="slide" data-title="Alinhamento Antes do Preço">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> ALINHAMENTO SINCERO</span>
-        <span>CLIQUE PARA REVELAR ANTES DE FALAR DE VALOR</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Alinhamento · Clique para revelar</span>
       </div>
 
       <div class="slide-body">
         <div class="full-col">
-          <div style="text-align: center; max-width: 68ch; margin: 0 auto 10px;">
-            <span class="kicker-pill" style="margin: 0 auto 12px;">Antes de abrirmos números</span>
-            <h2 class="headline-md">Duas perguntas diretas de sócio para sócia:</h2>
+          <div style="text-align: center; max-width: 64ch; margin: 0 auto 6px;">
+            <span class="eyebrow">Antes de falarmos de valores</span>
+            <h2 class="headline-md" style="margin-top: 6px;">Duas perguntas diretas:</h2>
           </div>
 
           <div class="gate-cards">
             <button type="button" class="hidden-q">
-              <span class="q-mask">Pergunta 01 · Clique para revelar</span>
-              <p class="q-placeholder">[ Clique aqui durante a conversa para abrir a primeira pergunta ]</p>
-              <p class="q-real">“Olhando toda essa estrutura funcionando pra loja, você acredita que isso resolve o acúmulo de cotações e o gargalo de vocês hoje?”</p>
+              <span class="q-mask">Pergunta 01 · Revelar</span>
+              <p class="q-placeholder">[ Clique aqui para abrir a primeira pergunta ]</p>
+              <p class="q-real">“Olhando toda essa estrutura rodando aqui pra loja, você acredita que isso resolve o acúmulo de cotações no WhatsApp hoje?”</p>
               <span style="font-size: 12px; color: var(--ink-dim);">Se não resolver, nem faz sentido avançarmos.</span>
             </button>
 
             <button type="button" class="hidden-q">
-              <span class="q-mask">Pergunta 02 · Clique para revelar</span>
-              <p class="q-placeholder">[ Clique aqui durante a conversa para abrir a segunda pergunta ]</p>
-              <p class="q-real">“E se a gente chegar em um formato que encaixe no caixa da loja hoje, você topa colocar isso pra rodar comigo agora?”</p>
-              <span style="font-size: 12px; color: var(--ink-dim);">Alinhado isso, vamos para a conta real no papel.</span>
+              <span class="q-mask">Pergunta 02 · Revelar</span>
+              <p class="q-placeholder">[ Clique aqui para abrir a segunda pergunta ]</p>
+              <p class="q-real">“E se a gente chegar em um formato que encaixe confortável no caixa da loja hoje, você topa colocar pra rodar comigo agora?”</p>
+              <span style="font-size: 12px; color: var(--ink-dim);">Alinhado isso, vamos para os números reais.</span>
             </button>
           </div>
         </div>
@@ -597,70 +668,87 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 11 · VALOR VS PREÇO & CUSTOS TRANSPARENTES (PASS-THROUGH)
+         SLIDE 11 · CONTA REAL COM TOTAIS + CUSTOS DE TOKENS & WHATSAPP
          =============================================================== -->
-    <section class="slide" data-title="Valor vs Preço & Transparência">
+    <section class="slide" data-title="Custos de Mercado vs Operação Real">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> CONTA REAL DO CAIXA</span>
-        <span>VALOR É O QUANTO VALE · PREÇO É O QUANTO VOCÊ PAGA</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Valor vs Preço · Custos Mensais do Agente</span>
       </div>
 
       <div class="slide-body">
         <div class="split-2col">
           <div class="copy-col">
             <h2 class="headline-md">
-              <span class="serif-accent">Valor</span> é o quanto a estrutura traz pro seu balcão. <span style="font-weight: 500; color: var(--ink-dim);">Preço é o quanto você paga para colocar no ar.</span>
+              <span class="serif-accent">Valor</span> é o que fica no caixa da loja. <span style="color: var(--ink-dim); font-weight: 500;">Compare com contratar separado:</span>
             </h2>
 
-            <table class="miro-table">
+            <table class="min-table">
               <thead>
                 <tr>
-                  <th>Frente se comprada isolada</th>
-                  <th>Freelancer</th>
+                  <th>Se você contratasse avulso</th>
+                  <th>Freelancers</th>
                   <th>Agência / CLT</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Google Meu Negócio + Página da Loja</td>
-                  <td>R$ 1.800 – R$ 3.200</td>
-                  <td>R$ 5.000+</td>
+                  <td>Google Maps + Site da Loja</td>
+                  <td>R$ 2.000 único</td>
+                  <td>R$ 5.000 único</td>
                 </tr>
                 <tr>
-                  <td>Copy, Pesquisa de Público &amp; Conteúdo</td>
+                  <td>Copy, Pesquisa &amp; Conteúdo</td>
                   <td>R$ 1.500/mês</td>
-                  <td>R$ 4.000+/mês</td>
+                  <td>R$ 4.000/mês</td>
                 </tr>
                 <tr>
-                  <td>Agente IA WhatsApp + Integração CRM</td>
-                  <td>R$ 3.000 + mensalidade</td>
-                  <td>R$ 7.000+</td>
+                  <td>Agente IA WhatsApp + CRM</td>
+                  <td>R$ 3.000 + R$ 800/mês</td>
+                  <td>R$ 7.000 + R$ 1.200/mês</td>
                 </tr>
                 <tr>
                   <td>Nova Vendedora CLT no Balcão</td>
                   <td>—</td>
                   <td>~R$ 3.500/mês (+ encargos)</td>
                 </tr>
+                <tr class="total-row">
+                  <td>Total de Mercado</td>
+                  <td>R$ 5.000 + R$ 2.300/mês</td>
+                  <td>R$ 12.000 + R$ 8.700/mês</td>
+                </tr>
               </tbody>
             </table>
           </div>
 
-          <div style="display: grid; gap: 14px;">
-            <div class="postit green">
-              <strong>Onde seu caixa já economiza hoje:</strong>
-              Se você substitui aquele CRM solto que custa cerca de <strong>R$ 400/mês</strong> (quase <strong>R$ 4.800/ano</strong>) e evita contratar mais uma folha fixa de ~R$ 3.500/mês só pra filtrar WhatsApp, a conta já vira a favor da loja.
-            </div>
+          <div class="copy-col">
+            <div style="border-left: 2px solid var(--ink); padding-left: 20px;">
+              <span class="eyebrow">Custo Real Mensal Para Operar (No Cartão da Loja)</span>
+              <h3 style="font-size: 18px; margin: 6px 0 12px;">Quanto custa de verdade manter o agente e o WhatsApp rodando</h3>
 
-            <div class="board-card">
-              <span class="kicker-pill" style="margin-bottom: 10px;">Transparência Total · Sem Caixa Preta</span>
-              <div class="bullet-stack">
-                <div class="bullet-item">
-                  <span class="b-dot"></span>
-                  <span><strong>Tokens de IA, WhatsApp API &amp; Anúncios:</strong> ficam conectados direto na conta e cartão da Azul Viagens Matão com teto travado, zero taxa escondida nem margem minha em cima de token.</span>
+              <div class="clean-list">
+                <div class="clean-row">
+                  <span class="clean-num">IA</span>
+                  <div>
+                    <strong>Tokens de Inteligência Artificial: ~R$ 30 a R$ 90/mês</strong>
+                    <span>Para um volume típico de 200 a 500 conversas/mês de agência local (centavos por triagem concluída), direto na conta com limite máximo configurado.</span>
+                  </div>
                 </div>
-                <div class="bullet-item">
-                  <span class="b-dot green"></span>
-                  <span><strong>Retorno simples de balcão:</strong> num único pacote médio de R$ 7 mil a R$ 15 mil que deixar de esfriar no WhatsApp, o sistema já se pagou.</span>
+                <div class="clean-row">
+                  <span class="clean-num">API</span>
+                  <div>
+                    <strong>WhatsApp API &amp; Mensageria: ~R$ 0 a R$ 80/mês</strong>
+                    <span>Atendimentos iniciados pelo cliente têm janela gratuita na regra oficial; só gera tarifa pequena em disparos ativos de reativação da carteira.</span>
+                  </div>
+                </div>
+                <div class="clean-row" style="border-bottom: 0;">
+                  <span class="clean-num" style="color: var(--green-subtle);">−$</span>
+                  <div>
+                    <strong>Economia direta substituindo o CRM legado</strong>
+                    <span>Ao cancelar o software atual desconectado (~R$ 400/mês = R$ 4.800/ano), a infraestrutura nova já custa bem menos por mês do que você paga hoje.</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -670,77 +758,82 @@
     </section>
 
     <!-- ===============================================================
-         SLIDE 12 · INVESTIMENTO SOB MEDIDA & LIBERDADE NO DIA 31+
+         SLIDE 12 · PROPOSTA COMERCIAL (HIERARQUIA LIMPA, ZERO JORNAL!)
          =============================================================== -->
-    <section class="slide" data-title="Investimento Case Piloto & Próximo Passo">
+    <section class="slide" data-title="Proposta Comercial">
       <div class="slide-top-bar">
-        <span class="slide-top-left"><span class="dot-azul"></span> PROPOSTA CASE PILOTO · MATÃO</span>
-        <span>SEM FIDELIDADE PRESA NO DIA 31+</span>
+        <div class="brand-top">
+          <img class="brand-logo-svg" src="./assets/logo-azul-viagens.svg" alt="Azul Viagens">
+        </div>
+        <span class="top-meta">Proposta Comercial · Case Piloto</span>
       </div>
 
       <div class="slide-body">
-        <div class="full-col">
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
-            <div>
-              <h2 class="headline-md">Proposta fechada para rodarmos agora na <span class="serif-accent">Azul Viagens Matão</span>:</h2>
-            </div>
-            <span class="kicker-pill">Entrega em 14 a 21 dias · Case Piloto Turismo</span>
-          </div>
+        <div class="proposal-grid">
+          <div class="copy-col">
+            <span class="eyebrow">Escopo Sob Medida · 14 a 21 Dias</span>
+            <h2 class="headline-md">O que entra completo para a <span class="serif-accent">Azul Viagens</span> agora:</h2>
 
-          <div class="press-grid-3">
-            <div class="press-card">
-              <div class="press-paper">
-                <div class="press-tag">IMPLEMENTAÇÃO COMPLETA</div>
-                <div class="press-title">R$ 3.500 fechados</div>
-                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5; margin-bottom: 10px;">
-                  Engloba os 4 Pilares completos rodando no ar: Pesquisa + Google Maps + Página da Loja + Roteiros/Ads + Agente IA WhatsApp + CRM conectado + Calibragem presencial comigo aqui.
-                </p>
-                <div class="postit yellow" style="padding: 10px 12px; font-size: 12.5px;">
-                  <strong>Condição pra start imediato:</strong>
-                  R$ 2.000 de entrada para iniciar hoje + R$ 1.500 na entrega funcionando (ou parcelamento combinado).
+            <div class="clean-list">
+              <div class="clean-row">
+                <span class="clean-num">01</span>
+                <div>
+                  <strong>Pesquisa de Público, Google Maps &amp; Site Próprio</strong>
+                  <span>Página oficial da loja conectada no Google já direcionando cotações por pacote.</span>
                 </div>
               </div>
-              <div class="press-foot">
-                Referência de entrada Case Piloto local (sem valor inflado).
+              <div class="clean-row">
+                <span class="clean-num">02</span>
+                <div>
+                  <strong>Motor de Conteúdo &amp; Campanhas Locais Iniciais</strong>
+                  <span>Roteiros prontos dos pacotes em destaque + configuração de anúncios na conta da loja.</span>
+                </div>
               </div>
-            </div>
-
-            <div class="press-card">
-              <div class="press-paper">
-                <div class="press-tag">DIA 31+ · VOCÊ NO CONTROLE</div>
-                <div class="press-title">Zero fidelidade forçada</div>
-                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5;">
-                  Depois que a máquina estiver rodando na loja e sua equipe treinada, você escolhe livremente:
-                  <br><br>• <strong>Tocar sozinha</strong> com posse total de tudo;
-                  <br>• Ou seguir com <strong>Acompanhamento Mensal</strong> (Cérebro Auxiliar / Tráfego &amp; Conteúdo) se quiser eu otimizando todo mês.
-                </p>
+              <div class="clean-row">
+                <span class="clean-num">03</span>
+                <div>
+                  <strong>Agente IA 24/7 + CRM Integrado ao WhatsApp</strong>
+                  <span>Triagem consultiva (datas, adultos, idade das crianças e 10x) + Kanban organizado.</span>
+                </div>
               </div>
-              <div class="press-foot">
-                Você nunca fica presa pagando mensalidade sem ver resultado.
-              </div>
-            </div>
-
-            <div class="press-card">
-              <div class="press-paper">
-                <div class="press-tag">VISÃO DE EXPANSÃO</div>
-                <div class="press-title">O próximo passo com vocês</div>
-                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5;">
-                  Validando redondinho aqui em Matão, temos o <strong>case real funcionando</strong> para o projeto que seu marido mesmo comentou antes: levar essa mesma arquitetura para outras franquias da rede e agências de turismo.
-                </p>
-              </div>
-              <div class="press-foot">
-                Primeiro geramos caixa na loja. Depois escalamos juntos.
+              <div class="clean-row">
+                <span class="clean-num">04</span>
+                <div>
+                  <strong>Calibragem Presencial + Liberdade Total no Dia 31</strong>
+                  <span>Acompanhamento de perto na entrega. Depois, você escolhe se toca sozinha ou segue comigo no acompanhamento mensal.</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 4px;">
-            <span style="font-size: 13.5px; color: var(--ink-2);">
-              Próximo passo prático: definimos hoje a lista dos seus 3 pacotes principais e já começamos o <strong>Marco 01</strong> amanhã.
+          <div class="investment-panel">
+            <span style="font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; color: #94A3B8; text-transform: uppercase;">
+              Investimento Único de Implementação
             </span>
-            <button type="button" onclick="window.print()" style="background: #0F172A; color: #FFFFFF; font-size: 13.5px; font-weight: 700; padding: 11px 22px; border-radius: 6px;">
-              Gerar PDF da Proposta &amp; Iniciar Marco 01 →
-            </button>
+
+            <div>
+              <div class="inv-price">R$ 3.500</div>
+              <p style="font-size: 13.5px; color: #A1A1AA; margin-top: 6px;">
+                Entrega rodando em 14 a 21 dias · Sem fidelidade após os 30 dias
+              </p>
+            </div>
+
+            <div class="inv-divider">
+              <p class="inv-cond">
+                <strong>R$ 2.000 de entrada</strong> para iniciar o Marco 01 agora + <strong>R$ 1.500 na entrega</strong> funcionando na loja (ou parcelado).
+              </p>
+            </div>
+
+            <div class="inv-divider">
+              <p class="inv-note">
+                Um único pacote médio de R$ 7 mil a R$ 15 mil que deixar de esfriar no WhatsApp já paga o projeto. E validado aqui em Matão, temos a base pronta para a visão de expansão que você e seu marido comentaram antes.
+              </p>
+            </div>
+
+            <div class="inv-actions">
+              <button type="button" class="btn-inv-primary" onclick="window.print()">Salvar Proposta em PDF</button>
+              <a class="btn-inv-sec" href="./site/index.html" target="_blank" rel="noopener noreferrer">Abrir Protótipo do Site ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -748,7 +841,6 @@
 
   </main>
 
-  <!-- CONTROLES DISCRETOS ESTILO KURE -->
   <div class="deck-tools-left">
     <button type="button" class="deck-tool-btn" id="btn-overview">Mapa (G)</button>
     <button type="button" class="deck-tool-btn" id="btn-full">Tela Cheia (F)</button>
@@ -763,21 +855,19 @@
     </div>
   </div>
 
-  <!-- OVERLAY MAPA GERAL (TECLA G) -->
   <div class="overview-overlay" id="overview" aria-hidden="true">
     <div class="ov-head">
       <div>
-        <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); text-transform: uppercase;">Mapa Geral da Reunião</span>
-        <h2 style="font-size: 22px; margin-top: 2px;">Azul Viagens Matão · 12 Telas</h2>
+        <span class="eyebrow">Estrutura da Reunião</span>
+        <h2 style="font-size: 22px; margin-top: 2px;">Azul Viagens · 12 Telas</h2>
       </div>
       <button type="button" class="deck-tool-btn" id="btn-close-ov">Fechar (Esc)</button>
     </div>
     <div class="ov-grid" id="ov-grid"></div>
   </div>
 
-  <!-- LIGHTBOX ZOOM PROVAS -->
   <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="Prova ampliada">
+    <img id="lightbox-img" alt="Prova ampliada">
   </div>
 
   <script src="./assets/deck.js"></script>
