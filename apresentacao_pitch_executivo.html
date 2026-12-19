@@ -1,3180 +1,785 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Proposta Comercial Executiva · Azul Viagens Matão (2026)</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azul Viagens Matão · Diagnóstico &amp; Arquitetura Comercial — Lucas Fernandes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    /* ============================================================
-       DESIGN SYSTEM: APPLE macOS SONOMA + EDITORIAL DE ALTO PADRÃO
-    ============================================================ */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-desktop: #E5E8EC;
-      --window-bg: #FFFFFF;
-      --menubar-bg: rgba(255, 255, 255, 0.85);
-      --dock-bg: rgba(255, 255, 255, 0.75);
-      --ink-dark: #0B0F19;
-      --ink-primary: #1E293B;
-      --ink-secondary: #475569;
-      --ink-muted: #94A3B8;
-      --border-light: #E2E8F0;
-      --azul-brand: #003399;
-      --azul-vibrant: #0052CC;
-      --azul-soft: #EFF6FF;
-      --accent-yellow: #FACC15;
-      --accent-yellow-soft: #FEF9C3;
-      --accent-emerald: #10B981;
-      --accent-emerald-soft: #ECFDF5;
-      --accent-emerald-border: #A7F3D0;
-      --accent-emerald-text: #065F46;
-      --danger: #EF4444;
-      --danger-soft: #FEF2F2;
-      --radius-window: 16px;
-      --radius-card: 12px;
-      --radius-sm: 8px;
-      --radius-pill: 9999px;
-      --shadow-window: 0 35px 90px -15px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
-      --shadow-card-hover: 0 10px 24px -4px rgba(0, 0, 0, 0.08);
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
-      background: linear-gradient(135deg, #DFE3E8 0%, #E9ECEF 50%, #D8DCE2 100%);
-      color: var(--ink-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      user-select: none;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* 1. TOP macOS MENU BAR */
-    .mac-menubar {
-      height: 30px;
-      background: var(--menubar-bg);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 18px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--ink-dark);
-      z-index: 100;
-      flex-shrink: 0;
-    }
-
-    .mac-menubar-left, .mac-menubar-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .mac-apple-logo-svg {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .mac-menu-item {
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-      transition: background 0.15s ease;
-    }
-
-    .mac-menu-item:hover { background: rgba(0, 0, 0, 0.06); }
-    .mac-menu-item.active { font-weight: 700; }
-
-    /* 2. macOS WINDOW CONTAINER */
-    .mac-desktop-area {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 2rem 5.5rem;
-      position: relative;
-    }
-
-    .mac-window {
-      background: var(--window-bg);
-      border-radius: var(--radius-window);
-      box-shadow: var(--shadow-window);
-      width: 100%;
-      max-width: 1260px;
-      min-height: 620px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-    }
-
-    /* Window Header / Titlebar */
-    .mac-titlebar {
-      height: 42px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .mac-traffic-lights {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .traffic-light {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 0.5px solid rgba(0, 0, 0, 0.15);
-      cursor: pointer;
-    }
-
-    .light-close { background: #FF5F56; }
-    .light-minimize { background: #FFBD2E; }
-    .light-expand { background: #27C93F; }
-
-    .mac-titlebar-title {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .mac-slide-counter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      padding: 2px 10px;
-      border-radius: 6px;
-    }
-
-    /* Slides Viewport */
-    .mac-window-body {
-      flex: 1;
-      padding: 2rem 3.5rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      background: #FFFFFF;
-      overflow-y: auto;
-      touch-action: pan-y;
-    }
-
-    .deck-slide {
-      display: none;
-      width: 100%;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .deck-slide.active {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 3. BUSINESS PROPOSAL EDITORIAL SYSTEM */
-    .slide-kicker {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 0.65rem;
-    }
-
-    .slide-kicker-badge {
-      background: #F1F5F9;
-      color: var(--ink-secondary);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-weight: 800;
-    }
-
-    .kicker-sep {
-      color: #CBD5E1;
-      font-weight: 300;
-    }
-
-    .proposal-h1 {
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      letter-spacing: -0.04em;
-      line-height: 1.12;
-      margin-bottom: 0.75rem;
-    }
-
-    .proposal-h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 0.65rem;
-    }
-
-    .proposal-promise {
-      background: linear-gradient(135deg, #003399 0%, #0052CC 100%);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin: 1rem 0;
-      border-left: 4px solid var(--accent-yellow);
-      box-shadow: 0 4px 14px rgba(0, 51, 153, 0.2);
-    }
-
-    .proposal-desc {
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
-    }
-
-    .badge-special-today {
-      background: #E8F8F2;
-      border: 1px solid var(--accent-emerald-border);
-      border-radius: var(--radius-pill);
-      color: var(--accent-emerald-text);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 5px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.85rem;
-    }
-
-    .badge-special-today::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      display: inline-block;
-    }
-
-    /* GRIDS & CARDS */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
-
-    .card-clean {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-card);
-      padding: 1.35rem;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-card);
-    }
-
-    .card-clean:hover {
-      border-color: #94A3B8;
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .card-clean--active {
-      border-color: var(--azul-vibrant);
-      background: var(--azul-soft);
-    }
-
-    .card-clean--dark {
-      background: var(--ink-dark);
-      color: #FFFFFF;
-      border-color: var(--ink-dark);
-    }
-
-    .card-clean--yellow {
-      background: #FEF9C3;
-      border-color: #FACC15;
-      color: #713F12;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      margin-bottom: 0.35rem;
-      text-transform: uppercase;
-    }
-
-    .card-clean--dark .card-title { color: #FFFFFF; }
-    .card-clean--yellow .card-title { color: #713F12; }
-
-    .card-desc {
-      font-size: 0.83rem;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    .card-clean--dark .card-desc { color: #94A3B8; }
-
-    /* Vídeos e Imagens Editoriais */
-    .video-frame-editorial {
-      width: 100%;
-      max-height: 380px;
-      border-radius: var(--radius-card);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      object-fit: cover;
-      display: block;
-      background: #000000;
-    }
-
-    .img-frame-editorial {
-      width: 100%;
-      border-radius: var(--radius-card);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      object-fit: cover;
-      display: block;
-    }
-
-    /* SLIDE 05: MATRIZ VISUAL CRM ANTIGO VS NATIVO */
-    .crm-matrix-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .crm-panel-card {
-      border-radius: var(--radius-card);
-      padding: 1.5rem;
-      border: 1.5px solid var(--border-light);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .crm-panel-legacy {
-      background: #FFFDFD;
-      border-color: #FECACA;
-    }
-
-    .crm-panel-native {
-      background: #F8FBFF;
-      border-color: #BFDBFE;
-    }
-
-    .crm-badge-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      width: fit-content;
-    }
-
-    .crm-stat-price {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin: 0.25rem 0 0.85rem;
-    }
-
-    .crm-feature-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82rem;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    }
-
-    .crm-feature-row:last-child { border-bottom: none; }
-
-    .crm-icon-circle {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* SLIDE 06: MAPA MENTAL EM TEMA CLARO */
-    .mindmap-light-container {
-      background: #F8FAFC;
-      border-radius: var(--radius-card);
-      border: 1px solid var(--border-light);
-      padding: 1.25rem 1.5rem;
-      position: relative;
-      overflow-x: auto;
-      min-height: 380px;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-
-    .mindmap-toolbar-light {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 0.65rem;
-    }
-
-    .mindmap-title-light {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--azul-brand);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mindmap-btn-group-light {
-      display: flex;
-      gap: 8px;
-    }
-
-    .mindmap-tool-btn-light {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      color: var(--ink-secondary);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-
-    .mindmap-tool-btn-light:hover {
-      background: var(--ink-dark);
-      color: #FFFFFF;
-      border-color: var(--ink-dark);
-    }
-
-    .mindmap-canvas-light {
-      display: flex;
-      align-items: center;
-      gap: 3.5rem;
-      position: relative;
-      padding: 1rem 0;
-    }
-
-    .mm-root-node-light {
-      background: linear-gradient(135deg, #003399 0%, #0052CC 100%);
-      border: 2px solid #0052CC;
-      box-shadow: 0 8px 24px rgba(0, 51, 153, 0.25);
-      padding: 1rem 1.25rem;
-      border-radius: var(--radius-card);
-      width: 210px;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 10;
-      color: #FFFFFF;
-    }
-
-    .mm-root-tag-light {
-      font-size: 0.62rem;
-      font-weight: 800;
-      color: #BFDBFE;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .mm-root-title-light {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-top: 2px;
-      color: #FFFFFF;
-      white-space: nowrap;
-    }
-
-    .mm-branches-col-light {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .mm-branch-row-light {
-      display: flex;
-      align-items: center;
-      gap: 2.25rem;
-      position: relative;
-    }
-
-    .mm-pillar-node-light {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      width: 250px;
-      flex-shrink: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-      position: relative;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-
-    .mm-pillar-node-light:hover {
-      transform: translateX(3px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-      border-color: var(--azul-vibrant);
-    }
-
-    .mm-pillar-blue-light { border-left: 4px solid #0052CC; }
-    .mm-pillar-teal-light { border-left: 4px solid #10B981; }
-    .mm-pillar-purple-light { border-left: 4px solid #8B5CF6; }
-    .mm-pillar-amber-light { border-left: 4px solid #F59E0B; }
-
-    .mm-pillar-text-light {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      white-space: nowrap;
-    }
-
-    .mm-toggle-badge-light {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #F1F5F9;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--ink-secondary);
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-      line-height: 1;
-    }
-
-    .mm-pillar-node-light.expanded .mm-toggle-badge-light {
-      transform: rotate(45deg);
-      background: var(--ink-dark);
-      color: #FFFFFF;
-    }
-
-    .mm-children-col-light {
-      display: none;
-      flex-direction: column;
-      gap: 0.55rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .mm-children-col-light.open {
-      display: flex;
-      animation: fadeInLight 0.18s ease forwards;
-    }
-
-    @keyframes fadeInLight {
-      from { opacity: 0; transform: translateX(-6px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .mm-leaf-node-light {
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-      border: 1px solid var(--border-light);
-      border-left: 3px solid #0052CC;
-      white-space: nowrap;
-      width: max-content;
-      min-width: 320px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mm-leaf-node-light span {
-      font-weight: 500;
-      font-size: 0.68rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    .mm-svg-canvas-light {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* SLIDE 08: WHATSAPP DESKTOP & MOBILE */
-    .mac-whatsapp-window {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      height: 420px;
-      box-shadow: var(--shadow-window);
-    }
-
-    .wa-sidebar {
-      background: #F8F9FA;
-      border-right: 1px solid var(--border-light);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .wa-sidebar-header {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-light);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #FFFFFF;
-    }
-
-    .wa-chat-item {
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid #F1F3F5;
-      background: #FFFFFF;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .wa-chat-item:hover { background: #F1F5F9; }
-
-    .wa-chat-item.active {
-      background: #EFF6FF;
-      border-left: 3px solid var(--azul-vibrant);
-    }
-
-    .wa-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #CBD5E1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #334155;
-      flex-shrink: 0;
-    }
-
-    .wa-chat-meta { flex: 1; overflow: hidden; }
-
-    .wa-chat-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink-dark);
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-    }
-
-    .wa-chat-snippet {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-    }
-
-    .wa-main-chat {
-      background: #EFEAE2;
-      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
-      background-size: 16px 16px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .wa-chat-header {
-      background: #F0F2F5;
-      padding: 10px 16px;
-      border-bottom: 1px solid #D1D7DB;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .wa-messages-container {
-      flex: 1;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
-      max-height: 360px;
-      scroll-behavior: smooth;
-    }
-
-    .wa-messages-container::-webkit-scrollbar { width: 6px; }
-    .wa-messages-container::-webkit-scrollbar-thumb {
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 4px;
-    }
-
-    .wa-msg {
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      line-height: 1.42;
-      max-width: 76%;
-      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
-      position: relative;
-    }
-
-    .wa-msg--client {
-      background: #FFFFFF;
-      color: #111B21;
-      align-self: flex-start;
-      border-top-left-radius: 0px;
-    }
-
-    .wa-msg--sofia {
-      background: #D9FDD3;
-      color: #111B21;
-      align-self: flex-end;
-      border-top-right-radius: 0px;
-    }
-
-    .wa-msg-meta {
-      font-size: 0.62rem;
-      color: #667781;
-      text-align: right;
-      margin-top: 2px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .wa-check { color: #53BDEB; font-weight: 700; }
-
-    /* SLIDE 10: CUSTOM DASHBOARD ANIMADO */
-    .custom-dash-box {
-      background: #0F172A;
-      border: 1px solid #1E293B;
-      border-radius: var(--radius-card);
-      padding: 1.25rem;
-      color: #FFFFFF;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
-    }
-
-    .dash-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #1E293B;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .dash-kpis-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .dash-kpi-card {
-      background: #1E293B;
-      border: 1px solid #334155;
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-
-    .dash-kpi-lbl {
-      font-size: 0.64rem;
-      font-weight: 800;
-      color: #94A3B8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .dash-kpi-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 2px 0;
-      color: #FFFFFF;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .dash-pulse-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.15);
-      padding: 2px 6px;
-      border-radius: var(--radius-pill);
-    }
-
-    .dash-pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10B981;
-      animation: pulseGreen 1.5s infinite;
-    }
-
-    @keyframes pulseGreen {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.8; }
-    }
-
-    .dash-feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: #141E33;
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #1E293B;
-    }
-
-    .dash-feed-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      padding: 5px 8px;
-      background: #1E293B;
-      border-radius: 4px;
-    }
-
-    /* SLIDE 12: O PACTO DE COMPROMETIMENTO (GATE CHECKLIST) */
-    .pact-box {
-      max-width: 740px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-card);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .pact-checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-
-    .pact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 16px;
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #FAFBFC;
-    }
-
-    .pact-item:hover {
-      border-color: var(--azul-vibrant);
-      background: #F0F7FF;
-    }
-
-    .pact-item.checked {
-      border-color: var(--accent-emerald);
-      background: var(--accent-emerald-soft);
-    }
-
-    .pact-checkbox {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid #CBD5E1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-      background: #FFFFFF;
-      transition: all 0.2s ease;
-    }
-
-    .pact-item.checked .pact-checkbox {
-      background: var(--accent-emerald);
-      border-color: var(--accent-emerald);
-      color: #FFFFFF;
-    }
-
-    .pact-content { flex: 1; }
-
-    .pact-content-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      margin-bottom: 2px;
-      text-transform: uppercase;
-    }
-
-    .pact-content-desc {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-
-    .pact-btn-unlock {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .pact-btn-unlock.locked {
-      background: #E2E8F0;
-      color: #94A3B8;
-      cursor: not-allowed;
-    }
-
-    .pact-btn-unlock.unlocked {
-      background: var(--accent-emerald);
-      color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-      cursor: pointer;
-    }
-
-    .pact-btn-unlock.unlocked:hover {
-      background: #059669;
-      transform: translateY(-2px);
-    }
-
-    .thankyou-card {
-      display: none;
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: #F8FAFC;
-      border-radius: var(--radius-card);
-      border: 1px dashed var(--border-light);
-      margin-top: 1rem;
-    }
-
-    /* ============================================================
-       SLIDE 13: FAST-ACTION BOX & FAQ DESIGN SYSTEM (ESTILO CAMILA)
-    ============================================================ */
-    .fast-action-box {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12) 0%, rgba(245, 158, 11, 0.08) 100%);
-      border: 1px solid #FDE68A;
-      border-radius: var(--radius-card);
-      padding: 0.9rem 1.3rem;
-      margin-top: 1rem;
-      text-align: left;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 1.15rem;
-      text-align: left;
-    }
-
-    .faq-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.78rem;
-      line-height: 1.5;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-      transition: all 0.2s ease;
-    }
-
-    .faq-card:hover {
-      border-color: #CBD5E1;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    .faq-question {
-      font-weight: 800;
-      color: var(--ink-dark);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.81rem;
-    }
-
-    .faq-answer {
-      color: var(--ink-secondary);
-      font-size: 0.76rem;
-      line-height: 1.48;
-    }
-
-    /* ============================================================
-       SLIDE 14: DOCUMENTO EXECUTIVO FORMAL (ESTILO CAMILA)
-    ============================================================ */
-    .doc-preview-wrapper {
-      background: #F1F5F9;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-card);
-      padding: 1.25rem;
-      max-height: 500px;
-      overflow-y: auto;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    }
-
-    .doc-sheet {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 2.2rem 2.5rem;
-      color: #0F172A;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      max-width: 860px;
-      margin: 0 auto;
-      font-size: 0.8rem;
-      line-height: 1.6;
-      text-align: left;
-    }
-
-    .doc-meta-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 1.15rem;
-      border: 1.5px solid #003399;
-      background: #FFFFFF;
-    }
-
-    .doc-meta-table td {
-      padding: 10px 14px;
-      border: 1px solid #E2E8F0;
-      vertical-align: top;
-      font-size: 0.74rem;
-      line-height: 1.5;
-    }
-
-    .doc-section-h3 {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #003399;
-      margin: 1.25rem 0 0.5rem;
-      padding-bottom: 3px;
-      border-bottom: 1.5px solid #E2E8F0;
-    }
-
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.65rem 0 1.15rem;
-      font-size: 0.76rem;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
-    }
-
-    .doc-table th {
-      background: #F8FAFC;
-      color: #0F172A;
-      font-weight: 800;
-      text-transform: uppercase;
-      font-size: 0.67rem;
-      letter-spacing: 0.05em;
-      padding: 8px 12px;
-      border: 1px solid #E2E8F0;
-      text-align: left;
-    }
-
-    .doc-table td {
-      padding: 9px 12px;
-      border: 1px solid #E2E8F0;
-      color: #334155;
-      line-height: 1.5;
-      vertical-align: top;
-    }
-
-    .doc-table tr:nth-child(even) {
-      background: #FAFCFE;
-    }
-
-    .doc-table tr.highlight-row {
-      background: #EFF6FF;
-    }
-
-    .doc-table tr.highlight-row td {
-      border-color: #BFDBFE;
-    }
-
-    .badge-recommended {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: var(--radius-pill);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      display: inline-block;
-      margin-top: 2px;
-    }
-
-    /* 4. DOCK FLUTUANTE DO macOS */
-    .mac-dock-container {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-    }
-
-    .mac-dock {
-      background: var(--dock-bg);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border-radius: 16px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
-    }
-
-    .dock-btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 8px;
-      background: #FFFFFF;
-      border: 1px solid rgba(0,0,0,0.08);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink-dark);
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-    }
-
-    .dock-btn:hover {
-      background: var(--ink-dark);
-      color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
-    .dock-btn:disabled {
-      opacity: 0.35;
-      transform: none !important;
-      cursor: not-allowed;
-      background: #F1F5F9;
-      color: var(--ink-muted);
-    }
-
-    .dock-sep {
-      width: 1px;
-      height: 20px;
-      background: rgba(0, 0, 0, 0.15);
-    }
-
-    .dock-indicator {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--ink-dark);
-      padding: 0 6px;
-    }
-
-    .icon-svg {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* ============================================================
-       RESPONSIVIDADE TOTAL: MOBILE, TABLET & DESKTOP
-    ============================================================ */
-    @media (max-width: 1024px) {
-      .mac-desktop-area {
-        padding: 1rem 1rem 5.5rem;
-      }
-      .mac-window {
-        max-width: 100%;
-      }
-      .mac-window-body {
-        padding: 1.5rem 2rem 2rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      body {
-        overflow-y: auto;
-      }
-
-      .mac-menubar {
-        padding: 0 10px;
-        font-size: 0.72rem;
-        height: 32px;
-      }
-      .mac-menubar-left .mac-menu-item:not(.active) {
-        display: none;
-      }
-      .mac-menubar-right > span:first-child {
-        display: none;
-      }
-
-      .mac-desktop-area {
-        padding: 6px 6px 75px 6px;
-        align-items: flex-start;
-      }
-      .mac-window {
-        min-height: auto;
-        border-radius: 12px;
-        box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-      }
-      .mac-titlebar {
-        height: 38px;
-        padding: 0 10px;
-      }
-      .mac-titlebar-title {
-        font-size: 0.68rem;
-        max-width: 55%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .mac-slide-counter {
-        font-size: 0.65rem;
-        padding: 2px 6px;
-      }
-
-      .mac-window-body {
-        padding: 1.15rem 0.85rem 1.75rem 0.85rem;
-        min-height: calc(100vh - 120px);
-        overflow-y: visible;
-        justify-content: flex-start;
-      }
-
-      .proposal-h1 {
-        font-size: 1.45rem !important;
-        line-height: 1.22 !important;
-        letter-spacing: -0.03em !important;
-        margin-bottom: 0.5rem !important;
-      }
-      .proposal-h2 {
-        font-size: 1.25rem !important;
-        line-height: 1.25 !important;
-        letter-spacing: -0.02em !important;
-        margin-bottom: 0.5rem !important;
-      }
-      .proposal-promise {
-        font-size: 0.78rem !important;
-        padding: 8px 10px !important;
-        margin: 0.6rem 0 !important;
-        line-height: 1.4 !important;
-      }
-      .proposal-desc {
-        font-size: 0.82rem !important;
-        line-height: 1.45 !important;
-        margin-bottom: 0.85rem !important;
-      }
-      .slide-kicker {
-        font-size: 0.62rem !important;
-        gap: 5px !important;
-        margin-bottom: 0.45rem !important;
-        flex-wrap: wrap;
-      }
-
-      .grid-2, .grid-3, .grid-4, .crm-matrix-grid, .faq-grid {
-        grid-template-columns: 1fr !important;
-        gap: 0.85rem !important;
-      }
-
-      .video-frame-editorial, .img-frame-editorial {
-        max-height: 220px !important;
-        width: 100% !important;
-        margin-top: 0.75rem !important;
-        border-radius: 8px !important;
-      }
-
-      /* Slide 6: Mapa Mental Mobile */
-      .mindmap-light-container {
-        padding: 0.75rem 0.5rem !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-      }
-      .mindmap-toolbar-light {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      .mindmap-btn-group-light {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .mindmap-canvas-light {
-        min-width: 620px;
-        gap: 2rem !important;
-        padding: 0.5rem 0;
-      }
-      .mm-root-node-light {
-        width: 170px !important;
-        padding: 0.75rem 0.85rem !important;
-      }
-      .mm-pillar-node-light {
-        width: 210px !important;
-        padding: 7px 10px !important;
-      }
-      .mm-leaf-node-light {
-        min-width: 260px !important;
-        padding: 6px 10px !important;
-        font-size: 0.72rem !important;
-      }
-
-      /* Slide 8: WhatsApp Mobile */
-      .mac-whatsapp-window {
-        grid-template-columns: 1fr !important;
-        height: auto !important;
-        min-height: 480px;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-      .wa-sidebar {
-        border-right: none !important;
-        border-bottom: 1px solid var(--border-light) !important;
-        display: flex !important;
-        flex-direction: row !important;
-        overflow-x: auto !important;
-        padding: 6px !important;
-        gap: 6px !important;
-        -webkit-overflow-scrolling: touch;
-      }
-      .wa-sidebar-header {
-        display: none !important;
-      }
-      .wa-chat-item {
-        padding: 5px 10px !important;
-        border-radius: 20px !important;
-        border: 1px solid var(--border-light) !important;
-        flex-shrink: 0 !important;
-        background: #FFFFFF !important;
-      }
-      .wa-chat-item.active {
-        background: #EFF6FF !important;
-        border-color: var(--azul-vibrant) !important;
-      }
-      .wa-avatar {
-        width: 26px !important;
-        height: 26px !important;
-        font-size: 0.65rem !important;
-      }
-      .wa-chat-name {
-        font-size: 0.74rem !important;
-      }
-      .wa-chat-snippet {
-        display: none !important;
-      }
-      .wa-main-chat {
-        flex: 1 !important;
-        min-height: 360px !important;
-      }
-      .wa-messages-container {
-        max-height: 310px !important;
-        padding: 10px 10px !important;
-        gap: 5px !important;
-      }
-      .wa-msg {
-        max-width: 90% !important;
-        font-size: 0.78rem !important;
-        padding: 6px 9px !important;
-      }
-
-      /* Slide 9: Stack */
-      .slide-9-layout {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 1rem !important;
-      }
-      .slide-9-cards-grid {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 0.75rem !important;
-      }
-
-      /* Slide 10: Dashboard Mobile */
-      .dash-kpis-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 6px !important;
-      }
-      .dash-kpi-card {
-        padding: 6px 8px !important;
-      }
-      .dash-kpi-val {
-        font-size: 1.05rem !important;
-      }
-      .dash-feed-row {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 3px !important;
-        font-size: 0.68rem !important;
-      }
-
-      /* Slide 12: Gate Checklist Mobile */
-      .pact-box {
-        padding: 1rem 0.75rem !important;
-        width: 100% !important;
-      }
-      .pact-item {
-        padding: 10px 10px !important;
-        gap: 8px !important;
-      }
-      .pact-content-title {
-        font-size: 0.78rem !important;
-      }
-      .pact-content-desc {
-        font-size: 0.72rem !important;
-      }
-      .pact-btn-unlock {
-        font-size: 0.76rem !important;
-        padding: 12px 10px !important;
-      }
-
-      /* Slide 13: Preço, Fast-action & FAQ Mobile */
-      .price-box-card {
-        padding: 1.15rem 1rem !important;
-      }
-      .price-main-val {
-        font-size: 2rem !important;
-      }
-      .fast-action-box {
-        padding: 0.75rem 0.85rem !important;
-      }
-      .faq-card {
-        padding: 10px 12px !important;
-      }
-
-      /* Slide 14: Documento Formal Executivo Mobile */
-      .doc-preview-wrapper {
-        padding: 0.4rem !important;
-        max-height: 480px !important;
-      }
-      .doc-sheet {
-        padding: 1.25rem 0.95rem !important;
-        font-size: 0.74rem !important;
-      }
-      .doc-table th, .doc-table td {
-        padding: 7px 8px !important;
-        font-size: 0.7rem !important;
-      }
-
-      /* Dock Flutuante Mobile */
-      .mac-dock-container {
-        bottom: 8px !important;
-        width: 100% !important;
-        display: flex !important;
-        justify-content: center !important;
-        padding: 0 10px !important;
-      }
-      .mac-dock {
-        width: auto !important;
-        max-width: 100% !important;
-        padding: 4px 10px !important;
-        gap: 6px !important;
-      }
-      .dock-btn {
-        height: 38px !important;
-        padding: 0 12px !important;
-        font-size: 0.76rem !important;
-      }
-      .dock-indicator {
-        font-size: 0.7rem !important;
-        padding: 0 4px !important;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .proposal-h1 {
-        font-size: 1.35rem !important;
-      }
-      .proposal-h2 {
-        font-size: 1.15rem !important;
-      }
-      .mac-titlebar-title {
-        display: none !important;
-      }
-      .dock-btn span {
-        display: inline;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/deck.css">
 </head>
 <body>
 
-  <!-- TOP macOS MENU BAR -->
-  <header class="mac-menubar">
-    <div class="mac-menubar-left">
-      <span class="mac-apple-logo-svg" title="Apple macOS Sonoma">
-        <svg width="13" height="15" viewBox="0 0 170 170" fill="currentColor">
-          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.31-7.24-11.05-12.78-23.75-16.61-38.12-3.83-14.36-4.83-27.18-3.02-38.45 1.81-11.27 6.42-20.35 13.83-27.24 7.41-6.89 16.27-10.42 26.58-10.6 4.9.12 10.23 1.37 15.99 3.75 5.76 2.38 9.77 3.58 12.03 3.6 2.04 0 5.86-1.15 11.46-3.46 5.6-2.31 10.69-3.37 15.28-3.18 13.68.86 24.51 5.68 32.48 14.47-11.95 7.22-17.7 17.29-17.26 30.22.45 10.05 4.34 18.39 11.68 25.01 7.34 6.63 16.03 10.5 26.07 11.62-2.27 6.94-4.87 13.78-7.78 20.52zM119.22 31.02c0-7.14 2.66-13.88 7.97-20.21 5.31-6.33 11.92-10.27 19.83-11.81.45 1.08.68 2.25.68 3.51 0 7.37-2.73 14.28-8.2 20.73-5.47 6.45-12.23 10.37-20.28 11.76-.01-1.32 0-2.65 0-3.98z"/>
-        </svg>
-      </span>
-      <span class="mac-menu-item active">Apresentação</span>
-      <span class="mac-menu-item">Arquivo</span>
-      <span class="mac-menu-item">Editar</span>
-      <span class="mac-menu-item">Visualizar</span>
-      <span class="mac-menu-item">Slide</span>
-      <span class="mac-menu-item">Ajuda</span>
-    </div>
-    <div class="mac-menubar-right">
-      <span style="font-size: 0.72rem; color: var(--ink-secondary); font-weight: 600;">Azul Viagens Matão · Sistema Autônomo</span>
-      <span style="font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px;">100% <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect><line x1="23" y1="11" x2="23" y2="13"></line><rect x="3" y="8" width="12" height="8" rx="1" ry="1" fill="currentColor"></rect></svg></span>
-      <span style="font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px;">Wi-Fi <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>
-      <span id="macClock" style="font-weight: 600;">08:00 AM</span>
-    </div>
-  </header>
+  <main class="deck-viewport">
 
-  <!-- DESKTOP WORKSPACE & WINDOW -->
-  <div class="mac-desktop-area">
-    <div class="mac-window">
-      
-      <!-- Window Titlebar with Traffic Lights -->
-      <div class="mac-titlebar">
-        <div class="mac-traffic-lights">
-          <div class="traffic-light light-close" title="Fechar"></div>
-          <div class="traffic-light light-minimize" title="Minimizar"></div>
-          <div class="traffic-light light-expand" title="Tela Cheia"></div>
-        </div>
-        <div class="mac-titlebar-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--azul-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-          </svg>
-          AZUL VIAGENS MATÃO · PROPOSTA EXECUTIVA 2026 — KEYNOTE
-        </div>
-        <div class="mac-slide-counter">
-          Slide <span id="currentSlideDisplay">01</span> / 14
-        </div>
+    <!-- ===============================================================
+         SLIDE 01 · CAPA CONVERSACIONAL (KURE × QUADRO BRANCO)
+         =============================================================== -->
+    <section class="slide active" data-title="Capa · O Problema & A Proposta">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> AZUL VIAGENS MATÃO · MARISTELA</span>
+        <span>REUNIÃO ESTRATÉGICA · LUCAS FERNANDES</span>
       </div>
 
-      <!-- Slides Content Body -->
-      <div class="mac-window-body" id="macWindowBody">
-
-        <!-- ==========================================
-             SLIDE 1: CAPA EXECUTIVA (COM PROMESSA DIRETA E VÍDEO CONECTAR)
-        =========================================== -->
-        <section class="deck-slide active" data-slide="1">
-          <div class="grid-2">
-            <div>
-              <div class="slide-kicker">
-                <span class="slide-kicker-badge">BUSINESS PROPOSAL</span>
-                <span class="kicker-sep">/</span>
-                <span>TURISMO & FRANQUIAS 2026</span>
-              </div>
-              <h1 class="proposal-h1">A MÁQUINA DE VENDAS DA SUA FRANQUIA</h1>
-              
-              <div class="proposal-promise">
-                PROMESSA COMERCIAL: Colocar R$ 100.000,00 em novos contratos de pacotes todos os meses no caixa da Azul Viagens Matão recuperando as cotações que hoje esfriam no WhatsApp.
-              </div>
-
-              <p class="proposal-desc">
-                A infraestrutura comercial autônoma que atende clientes em 5 segundos, elimina a perda de vendas no balcão e corta custos inúteis de software sem você precisar inflar a folha com funcionários CLT.
-              </p>
-
-              <div style="display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap;">
-                <div class="card-clean card-clean--yellow" style="padding: 10px 14px;">
-                  <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase;">Meta da Franquia</div>
-                  <div style="font-size: 1.1rem; font-weight: 800;">100% Batida</div>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px; background: #F8FAFC;">
-                  <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--azul-brand);">Atendimento</div>
-                  <div style="font-size: 1.1rem; font-weight: 800; color: var(--azul-brand);">Sofia 24/7 Ativa</div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <video autoplay loop muted playsinline class="video-frame-editorial">
-                <source src="assets/fm-conectar-v1.webm" type="video/webm">
-              </video>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 2: O DIAGNÓSTICO (O RALO NO BALCÃO)
-        =========================================== -->
-        <section class="deck-slide" data-slide="2">
-          <div class="grid-2">
-            <div>
-              <div class="slide-kicker">
-                <span class="slide-kicker-badge">DIAGNÓSTICO</span>
-                <span class="kicker-sep">/</span>
-                <span>O RALO INVISÍVEL NO BALCÃO</span>
-              </div>
-              <h2 class="proposal-h2">QUANTO DINHEIRO ESCORREU DO SEU WHATSAPP ESSA SEMANA?</h2>
-              <p class="proposal-desc">
-                WhatsApp entupido de mensagens acumuladas não significa vendas. Significa dinheiro vivo sendo jogado no ralo enquanto você fica presa no balcão atendendo uma pessoa por vez.
-              </p>
-
-              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                <div class="card-clean" style="padding: 12px 16px; border-left: 4px solid var(--danger);">
-                  <strong style="font-size: 0.85rem; color: var(--ink-dark);">1. O Balcão Te Prende</strong>
-                  <div style="font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px;">
-                    Enquanto você atende um cliente físico ou emite passagens complexas, 15 cotações simultâneas entram no celular e ficam no vácuo.
-                  </div>
-                </div>
-                <div class="card-clean" style="padding: 12px 16px; border-left: 4px solid var(--danger);">
-                  <strong style="font-size: 0.85rem; color: var(--ink-dark);">2. A Venda Esfria e o Cliente Compra Fora</strong>
-                  <div style="font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px;">
-                    Duas a quatro horas de espera fazem a família abrir a internet, pesquisar na Decolar ou chamar outra agência da região e passar o cartão lá.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <img src="assets/diagnostico_ralo_whatsapp.jpg" alt="Diagnóstico Real: Mensagens Acumuladas no WhatsApp enquanto o Balcão Atende" class="img-frame-editorial" style="max-height: 420px; object-fit: cover;" />
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 3: A REGRA DOS 5 MINUTOS (MIT/HARVARD)
-        =========================================== -->
-        <section class="deck-slide" data-slide="3">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">CIÊNCIA DE VENDAS</span>
-            <span class="kicker-sep">/</span>
-            <span>LEAD RESPONSE MANAGEMENT (HARVARD / MIT)</span>
-          </div>
-          <h2 class="proposal-h2">NO TURISMO, 30 MINUTOS DE DEMORA É MORTE SÚBITA</h2>
-          <p class="proposal-desc">
-            Viagem é compra de impulso emocional. Quem responde primeiro com atendimento consultivo de alto padrão leva o contrato.
-          </p>
-
-          <div class="grid-2">
-            <div class="card-clean">
-              <h4 class="card-title">A QUEDA DE 21 VEZES (2.100%)</h4>
-              <p class="card-desc" style="margin-bottom: 0.75rem;">
-                <strong>78% dos clientes fecham com a primeira agência</strong> que atende com atenção e tira as dúvidas básicas de imediato.
-              </p>
-              <p class="card-desc">
-                Após 30 minutos de espera, a probabilidade de conseguir contato qualificado despenca 21 vezes. A família se dispersa ou já fechou na concorrência.
-              </p>
-            </div>
-
-            <div class="card-clean card-clean--dark">
-              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-yellow); font-weight: 700;">A SANGRIA FINANCEIRA REAL</span>
-              <div style="font-size: 2.4rem; font-weight: 800; color: #FFFFFF; margin: 0.4rem 0;">
-                R$ 64.000,00 / mês
-              </div>
-              <p class="card-desc" style="color: #94A3B8;">
-                Perder apenas <strong>2 pacotes médios de R$ 8.000 por semana</strong> no WhatsApp representa mais de <strong>R$ 750.000,00 por ano</strong> em vendas que evaporam da sua agência.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 4: FLUXOGRAMA DE CONVERSÃO (COM VÍDEO ANIMADO FUNIL)
-        =========================================== -->
-        <section class="deck-slide" data-slide="4">
-          <div class="grid-2">
-            <div>
-              <div class="slide-kicker">
-                <span class="slide-kicker-badge">FLUXOGRAMA OFICIAL</span>
-                <span class="kicker-sep">/</span>
-                <span>AQUISIÇÃO AO FECHAMENTO</span>
-              </div>
-              <h2 class="proposal-h2">O FLUXO DE VENDAS DO ANÚNCIO AO FECHAMENTO</h2>
-              <p class="proposal-desc" style="margin-bottom: 1rem;">
-                A esteira contínua de aquisição: o tráfego atrai, a Sofia tria em 5 segundos e entrega a cotação pronta na mão da Maristela e do Balcão.
-              </p>
-              
-              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                <div class="card-clean" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--azul-brand);">1. Meta & Google Ads:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Captação de famílias em Matão e região prontas para pacotes em 10x sem juros.</span>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--azul-brand);">2. Sofia SDR 24/7:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Triagem imediata de datas, adultos e idade das crianças em 5 segundos sem filas.</span>
-                </div>
-                <div class="card-clean card-clean--active" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--accent-emerald-text);">3. Fechamento Quente:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> A Maristela e o Balcão recebem a ficha preenchida e entram apenas para fechar o contrato.</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <video autoplay loop muted playsinline class="video-frame-editorial">
-                <source src="assets/fm-funil-v1.webm" type="video/webm">
-              </video>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 5: O CRM ANTIGO DE R$ 400/MÊS (REDESIGN TOTAL)
-        =========================================== -->
-        <section class="deck-slide" data-slide="5">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">AUDITORIA DE CUSTOS</span>
-            <span class="kicker-sep">/</span>
-            <span>SOFTWARE DESCONECTADO</span>
-          </div>
-          <h2 class="proposal-h2">VOCÊ PAGA R$ 4.800 POR ANO NUM SOFTWARE QUE NÃO FALA COM O WHATSAPP</h2>
-          <p class="proposal-desc" style="margin-bottom: 1.25rem;">
-            O seu CRM atual é uma gaveta digital cara: ele não atende clientes e obriga você a parar tudo para digitar dados manualmente.
-          </p>
-
-          <div class="crm-matrix-grid">
-            
-            <!-- Painel 1: O Software Antigo -->
-            <div class="crm-panel-card crm-panel-legacy">
-              <div>
-                <span class="crm-badge-tag" style="background: #FEE2E2; color: #991B1B;">Software Tradicional Passivo</span>
-                <div style="font-size: 1rem; font-weight: 800; color: #991B1B;">CRM ANTIGO DESCONECTADO</div>
-                <div class="crm-stat-price" style="color: var(--danger);">R$ 4.800<span style="font-size: 0.85rem; color: #7F1D1D;">/ano</span></div>
-                
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: #FEE2E2; color: #991B1B;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#991B1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-                  <span><strong>Zero Atendimento:</strong> Não responde nenhum cliente sozinho no WhatsApp.</span>
-                </div>
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: #FEE2E2; color: #991B1B;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#991B1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-                  <span><strong>Trabalho Braçal:</strong> Se você não sentar no PC para digitar, o lead é esquecido.</span>
-                </div>
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: #FEE2E2; color: #991B1B;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#991B1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-                  <span><strong>Mensagens Perdidas:</strong> As conversas continuam espalhadas e soltas no celular.</span>
-                </div>
-              </div>
-              <div style="font-size: 0.72rem; color: #991B1B; font-weight: 700; margin-top: 1rem; padding-top: 8px; border-top: 1px dashed #FECACA;">
-                Resultado: Desperdício de R$ 400,00 todo mês sem retorno.
-              </div>
-            </div>
-
-            <!-- Painel 2: O CRM Integrado Nativo -->
-            <div class="crm-panel-card crm-panel-native">
-              <div>
-                <span class="crm-badge-tag" style="background: var(--accent-emerald-soft); color: var(--accent-emerald-text);">Solução Nativa Integrada</span>
-                <div style="font-size: 1rem; font-weight: 800; color: var(--azul-brand);">CRM NATIVO AZUL VIAGENS</div>
-                <div class="crm-stat-price" style="color: var(--accent-emerald-text);">R$ 0,00<span style="font-size: 0.85rem; color: #065F46;">/mensalidade</span></div>
-                
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: var(--accent-emerald-soft); color: var(--accent-emerald-text);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                  <span><strong>Preenchimento Automático:</strong> Sofia gera o card no Kanban em 2 segundos.</span>
-                </div>
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: var(--accent-emerald-soft); color: var(--accent-emerald-text);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                  <span><strong>Notificação Imediata:</strong> Alerta no WhatsApp da Maristela para dar o toque de fechamento.</span>
-                </div>
-                <div class="crm-feature-row">
-                  <div class="crm-icon-circle" style="background: var(--accent-emerald-soft); color: var(--accent-emerald-text);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                  <span><strong>Economia Garantida:</strong> Você cancela o CRM antigo e guarda R$ 4.800/ano no caixa.</span>
-                </div>
-              </div>
-              <div style="font-size: 0.72rem; color: var(--accent-emerald-text); font-weight: 800; margin-top: 1rem; padding-top: 8px; border-top: 1px dashed #A7F3D0;">
-                Resultado: Economia líquida de R$ 4.800,00 por ano no caixa da agência.
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 6: MAPA MENTAL OPERACIONAL (LIGHT THEME)
-        =========================================== -->
-        <section class="deck-slide" data-slide="6">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">ARQUITETURA OPERACIONAL</span>
-            <span class="kicker-sep">/</span>
-            <span>VISÃO SISTÊMICA 360°</span>
-          </div>
-          <h2 class="proposal-h2">O MAPA MENTAL DA OPERAÇÃO AUTÔNOMA AZUL VIAGENS</h2>
-          <p class="proposal-desc" style="margin-bottom: 0.85rem;">
-            Árvore sistêmica expansível. Clique nos pilares para abrir e fechar os fluxos técnicos ou use os botões da barra.
-          </p>
-
-          <div class="mindmap-light-container">
-            <div class="mindmap-toolbar-light">
-              <div class="mindmap-title-light">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                <span>ESTRUTURA DE CRESCIMENTO PREVISÍVEL</span>
-              </div>
-              <div class="mindmap-btn-group-light">
-                <button class="mindmap-tool-btn-light" onclick="expandAllMindmapLight()">Expandir Tudo</button>
-                <button class="mindmap-tool-btn-light" onclick="collapseAllMindmapLight()">Recolher Tudo</button>
-              </div>
-            </div>
-
-            <div class="mindmap-canvas-light" id="mindmapCanvasLight">
-              <svg class="mm-svg-canvas-light" id="mindmapSvgLight"></svg>
-
-              <!-- Nó Central Raiz -->
-              <div class="mm-root-node-light" id="mmRootLight">
-                <div class="mm-root-tag-light">Franquia Matão</div>
-                <div class="mm-root-title-light">Azul Viagens</div>
-                <div style="font-size: 0.7rem; color: #DBEAFE; margin-top: 4px;">Máquina Comercial Autônoma</div>
-              </div>
-
-              <!-- Coluna dos 4 Pilares -->
-              <div class="mm-branches-col-light">
-                
-                <!-- Pilar 1: Atração & Tráfego Local -->
-                <div class="mm-branch-row-light">
-                  <div class="mm-pillar-node-light mm-pillar-blue-light expanded" id="pillarLight1" onclick="toggleMindNodeLight('p1', this)">
-                    <div class="mm-pillar-text-light">1. Atração & Tráfego Local</div>
-                    <div class="mm-toggle-badge-light">+</div>
-                  </div>
-                  <div class="mm-children-col-light open" id="childrenLight_p1">
-                    <div class="mm-leaf-node-light">
-                      Meta Ads Regional (Famílias de Matão) <span>15 a 25 leads/dia</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Google Pesquisa ("Azul Viagens Matão / Pacotes") <span>Alta Intenção</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Ofertas 10x Sem Juros nos Criativos <span>Zero Fricção</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Pilar 2: Sofia SDR 24/7 -->
-                <div class="mm-branch-row-light">
-                  <div class="mm-pillar-node-light mm-pillar-teal-light expanded" id="pillarLight2" onclick="toggleMindNodeLight('p2', this)">
-                    <div class="mm-pillar-text-light">2. Sofia SDR 24/7 (Triagem)</div>
-                    <div class="mm-toggle-badge-light">+</div>
-                  </div>
-                  <div class="mm-children-col-light open" id="childrenLight_p2">
-                    <div class="mm-leaf-node-light">
-                      Atendimento Imediato (0 a 5 segundos) <span>Zero Vácuo</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Triagem de Datas, Adultos e Crianças <span>Regra Azul</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Ancoragem Prévia de Parcelas 10x <span>Filtro de Compra</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Pilar 3: CRM Nativo & Pipeline -->
-                <div class="mm-branch-row-light">
-                  <div class="mm-pillar-node-light mm-pillar-purple-light expanded" id="pillarLight3" onclick="toggleMindNodeLight('p3', this)">
-                    <div class="mm-pillar-text-light">3. CRM Nativo & Notificação</div>
-                    <div class="mm-toggle-badge-light">+</div>
-                  </div>
-                  <div class="mm-children-col-light open" id="childrenLight_p3">
-                    <div class="mm-leaf-node-light">
-                      Ficha Pronta na Coluna "Leads Qualificados" <span>Sem Digitar</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Alerta no WhatsApp da Maristela <span>Toque Nobre</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Corte dos R$ 400/mês do Software Antigo <span>+R$ 4.8k no Caixa</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Pilar 4: Máquina de Pós-Venda -->
-                <div class="mm-branch-row-light">
-                  <div class="mm-pillar-node-light mm-pillar-amber-light expanded" id="pillarLight4" onclick="toggleMindNodeLight('p4', this)">
-                    <div class="mm-pillar-text-light">4. Pós-Venda & Reativação</div>
-                    <div class="mm-toggle-badge-light">+</div>
-                  </div>
-                  <div class="mm-children-col-light open" id="childrenLight_p4">
-                    <div class="mm-leaf-node-light">
-                      Acolhimento Automático Pós-Viagem <span>Fidelização</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Disparo para Base Antiga em Feriados <span>Venda Sem Anúncio</span>
-                    </div>
-                    <div class="mm-leaf-node-light">
-                      Aumento de LTV da Franquia <span>+R$ 40k a 60k/ano</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 7: A ENGENHARIA DA SOFIA (4 CAMADAS + VÍDEO LEADS)
-        =========================================== -->
-        <section class="deck-slide" data-slide="7">
-          <div class="grid-2">
-            <div>
-              <div class="slide-kicker">
-                <span class="slide-kicker-badge">ENGENHARIA CONVERSACIONAL</span>
-                <span class="kicker-sep">/</span>
-                <span>AS 4 CAMADAS DA SOFIA</span>
-              </div>
-              <h2 class="proposal-h2">A SOFIA NÃO PARECE ROBÔ PORQUE NÃO FOI FEITA COMO ROBÔ</h2>
-              <p class="proposal-desc" style="margin-bottom: 1rem;">
-                Todo mundo odeia robôs com menus de "digite 1". A Sofia opera sob regras rígidas de psicologia e hospitalidade.
-              </p>
-
-              <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-                <div class="card-clean" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--azul-brand);">Camada 1 · Gatilho de Acolhimento Imediato (0 a 5s):</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Apresenta-se como consultora da loja em Matão, quebrando a objeção de lentidão e validando o destino desejado.</span>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--azul-brand);">Camada 2 · Triagem Cirúrgica de Alta Conversão:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Coleta datas, adultos e a **idade exata das crianças** (regra mandatória da Azul para tarifas promocionais e gratuidades de hotel).</span>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--azul-brand);">Camada 3 · Ancoragem de Parcelamento 10x Sem Juros:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Informa faixas estimadas em 10x da semana, removendo o medo de preço antes da cotação formal.</span>
-                </div>
-                <div class="card-clean card-clean--active" style="padding: 10px 14px;">
-                  <strong style="font-size: 0.8rem; color: var(--accent-emerald-text);">Camada 4 · Disparo no Kanban e Passagem de Bastão Quente:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Cria o card preenchido no CRM, notifica a Maristela no WhatsApp e avisa o cliente que a dona está montando a emissão VIP.</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <video autoplay loop muted playsinline class="video-frame-editorial">
-                <source src="assets/fm-leads-v1.webm" type="video/webm">
-              </video>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 8: WHATSAPP INTERATIVO (3 CONVERSAS REAIS)
-        =========================================== -->
-        <section class="deck-slide" data-slide="8">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">DEMONSTRAÇÃO PRÁTICA</span>
-            <span class="kicker-sep">/</span>
-            <span>SIMULAÇÃO REAL DE ATENDIMENTO</span>
-          </div>
-          <h2 class="proposal-h2">VEJA A SOFIA ATENDENDO 3 PERFIS DIFERENTES NO WHATSAPP</h2>
-          <p class="proposal-desc" style="margin-bottom: 0.85rem;">
-            Clique nos contatos para alternar. Cadência humana real: 1 a 2 linhas por mensagem, sem emojis artificiais e com rolagem fluida.
-          </p>
-
-          <div class="mac-whatsapp-window">
-            
-            <div class="wa-sidebar">
-              <div class="wa-sidebar-header">
-                <span>Conversas Recentes</span>
-                <span style="font-size: 0.68rem; color: var(--azul-vibrant); font-weight: 700;">3 ATIVAS</span>
-              </div>
-              
-              <!-- Contato 1: Juliana Mendes -->
-              <div class="wa-chat-item active" onclick="switchChat('juliana')">
-                <div class="wa-avatar" style="background: #DBEAFE; color: #1E40AF;">JM</div>
-                <div class="wa-chat-meta">
-                  <div class="wa-chat-name">Juliana Mendes</div>
-                  <div class="wa-chat-snippet">Porto Seguro 10x R$ 349</div>
-                </div>
-              </div>
-
-              <!-- Contato 2: Roberto Castro -->
-              <div class="wa-chat-item" onclick="switchChat('roberto')">
-                <div class="wa-avatar" style="background: #FEE2E2; color: #991B1B;">RC</div>
-                <div class="wa-chat-meta">
-                  <div class="wa-chat-name">Roberto Castro</div>
-                  <div class="wa-chat-snippet">Lua de Mel Paris + Itália</div>
-                </div>
-              </div>
-
-              <!-- Contato 3: Aline Pereira -->
-              <div class="wa-chat-item" onclick="switchChat('aline')">
-                <div class="wa-avatar" style="background: #FEF3C7; color: #92400E;">AP</div>
-                <div class="wa-chat-meta">
-                  <div class="wa-chat-name">Aline Pereira</div>
-                  <div class="wa-chat-snippet">Cruzeiro Réveillon 4 amigas</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="wa-main-chat">
-              <div class="wa-chat-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <div class="wa-avatar" id="waHeaderAvatar" style="width: 32px; height: 32px; background: #DBEAFE; color: #1E40AF;">JM</div>
-                  <div>
-                    <div id="waHeaderName" style="font-size: 0.85rem; font-weight: 700; color: #111B21;">Juliana Mendes</div>
-                    <div style="font-size: 0.7rem; color: #16A34A; font-weight: 600;">● online agora</div>
-                  </div>
-                </div>
-                <div style="font-size: 0.72rem; color: #54656F; font-weight: 600;">Azul Viagens Matão</div>
-              </div>
-
-              <div class="wa-messages-container" id="waMessagesBox"></div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 9: BULLET POINTS COM BENEFÍCIOS DIRETOS
-        =========================================== -->
-        <section class="deck-slide" data-slide="9">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">ESCOPO CHAVE NA MÃO</span>
-            <span class="kicker-sep">/</span>
-            <span>STACK DE ENTREGÁVEIS & BENEFÍCIOS DIRETOS</span>
-          </div>
-          <h2 class="proposal-h2">O QUE ESTÁ INCLUSO NA IMPLEMENTAÇÃO CHAVE NA MÃO</h2>
-          <p class="proposal-desc">
-            Você não vai programar nada nem perder noites estudando tecnologia. Nós entregamos a chave da máquina rodando em 7 dias com benefícios financeiros claros.
-          </p>
-
-          <div class="slide-9-layout" style="display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; align-items: start;">
-            <!-- Painel de Destaque Esquerda -->
-            <div class="card-clean card-clean--dark" style="padding: 1.5rem;">
-              <span style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-yellow); font-weight: 700;">Garantia de Execução</span>
-              <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; margin: 6px 0 10px;">ZERO TRABALHO TÉCNICO PARA VOCÊ</div>
-              <p style="font-size: 0.8rem; color: #94A3B8; line-height: 1.5; margin-bottom: 1rem;">
-                A sua franquia recebe a infraestrutura 100% calibrada com as regras de emissão da Azul Viagens.
-              </p>
-              <div style="background: rgba(255,255,255,0.06); padding: 10px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; color: #F1F5F9; display: flex; flex-direction: column; gap: 6px;">
-                <div style="display: flex; align-items: center; gap: 8px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Servidor 24/7 pago por nós</div>
-                <div style="display: flex; align-items: center; gap: 8px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> WhatsApp Oficial conectado</div>
-                <div style="display: flex; align-items: center; gap: 8px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Presença física de 30 dias na loja</div>
-              </div>
-            </div>
-
-            <!-- Grid de Entregáveis Direita com Benefícios Explícitos -->
-            <div class="slide-9-cards-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-              <div class="card-clean">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 2px;">1. Meta Ads & Google Ads</div>
-                <div style="font-size: 0.72rem; color: var(--azul-vibrant); font-weight: 700; margin-bottom: 3px;">BENEFÍCIO: Fim da dependência do balcão</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Gera de 15 a 25 novas famílias por dia na cidade buscando pacotes em 10x.</div>
-              </div>
-
-              <div class="card-clean">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--azul-brand); margin-bottom: 2px;">2. Sofia SDR Configurada</div>
-                <div style="font-size: 0.72rem; color: var(--azul-vibrant); font-weight: 700; margin-bottom: 3px;">BENEFÍCIO: Atendimento em 5 segundos</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Elimina a perda de vendas à noite e aos domingos quando a loja física fecha.</div>
-              </div>
-
-              <div class="card-clean">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 2px;">3. Servidor em Nuvem 24/7</div>
-                <div style="font-size: 0.72rem; color: var(--azul-vibrant); font-weight: 700; margin-bottom: 3px;">BENEFÍCIO: Zero manutenção técnica</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Infraestrutura dedicada sem quedas, com custo de hospedagem pago por nós.</div>
-              </div>
-
-              <div class="card-clean card-clean--active">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--azul-brand); margin-bottom: 2px;">4. CRM Integrado Nativo</div>
-                <div style="font-size: 0.72rem; color: var(--accent-emerald-text); font-weight: 800; margin-bottom: 3px;">BENEFÍCIO: Economia de R$ 4.800/ano</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Cancela o software antigo e monta fichas automáticas no Kanban sem digitação.</div>
-              </div>
-
-              <div class="card-clean">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 2px;">5. Máquina de Pós-Venda</div>
-                <div style="font-size: 0.72rem; color: var(--azul-vibrant); font-weight: 700; margin-bottom: 3px;">BENEFÍCIO: +R$ 30k a R$ 60k em LTV</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Disparos de acolhimento e feriados para a base antiga sem custo de anúncios.</div>
-              </div>
-
-              <div class="card-clean">
-                <div style="font-size: 0.84rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 2px;">6. Acompanhamento Presencial</div>
-                <div style="font-size: 0.72rem; color: var(--azul-vibrant); font-weight: 700; margin-bottom: 3px;">BENEFÍCIO: Suporte lado a lado na agência</div>
-                <div style="font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4;">Presença física nos primeiros 30 dias na loja para calibrar os prompts e garantir as metas.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 10: CUSTOM DASHBOARD ANIMADO (AZUL VIAGENS MATÃO)
-        =========================================== -->
-        <section class="deck-slide" data-slide="10">
-          <div class="grid-2">
-            <div>
-              <div class="slide-kicker">
-                <span class="slide-kicker-badge">FUTURE PACING</span>
-                <span class="kicker-sep">/</span>
-                <span>O MUNDO IDEAL DA SUA AGÊNCIA</span>
-              </div>
-              <h2 class="proposal-h2">COMO SERÁ A OPERAÇÃO DA SUA AGÊNCIA NA PRÓXIMA SEMANA</h2>
-              <p class="proposal-desc" style="margin-bottom: 1rem;">
-                A transformação prática na rotina e na lucratividade da Azul Viagens Matão nos primeiros 30 dias de operação.
-              </p>
-
-              <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-                <div class="card-clean" style="padding: 10px 14px; border-left: 3px solid var(--accent-emerald);">
-                  <strong style="font-size: 0.8rem; color: var(--accent-emerald-text);">Fim do Caos no Celular:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Você abre o celular pela manhã e cada cliente que chamou na madrugada já foi acolhido e pré-alinhado.</span>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px; border-left: 3px solid var(--accent-emerald);">
-                  <strong style="font-size: 0.8rem; color: var(--accent-emerald-text);">Zero Tempo com Curiosos:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Foco total no fechamento nobre: gravar áudio de autoridade e passar o contrato.</span>
-                </div>
-                <div class="card-clean" style="padding: 10px 14px; border-left: 3px solid var(--accent-emerald);">
-                  <strong style="font-size: 0.8rem; color: var(--accent-emerald-text);">Metas Batidas com Folga:</strong>
-                  <span style="font-size: 0.76rem; color: var(--ink-secondary);"> Com 15 a 25 leads diários atendidos em 5s, a sua conversão dispara e o faturamento cresce.</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="custom-dash-box">
-                <div class="dash-header-bar">
-                  <div style="font-size: 0.78rem; font-weight: 800; color: #38BDF8; text-transform: uppercase;">
-                    Azul Viagens Matão · Monitor em Tempo Real
-                  </div>
-                  <div class="dash-pulse-badge">
-                    <span class="dash-pulse-dot"></span>
-                    SDR Sofia Ativa
-                  </div>
-                </div>
-
-                <div class="dash-kpis-grid">
-                  <div class="dash-kpi-card">
-                    <div class="dash-kpi-lbl">Recuperado</div>
-                    <div class="dash-kpi-val" style="color: #34D399;">R$ 112.4k</div>
-                    <div style="font-size: 0.62rem; color: #94A3B8;">14 pacotes fechados</div>
-                  </div>
-                  <div class="dash-kpi-card">
-                    <div class="dash-kpi-lbl">Cotações</div>
-                    <div class="dash-kpi-val">247</div>
-                    <div style="font-size: 0.62rem; color: #34D399;">Zero vácuo</div>
-                  </div>
-                  <div class="dash-kpi-card">
-                    <div class="dash-kpi-lbl">Resposta</div>
-                    <div class="dash-kpi-val" style="color: #38BDF8;">4.8s</div>
-                    <div style="font-size: 0.62rem; color: #94A3B8;">Média 24/7</div>
-                  </div>
-                  <div class="dash-kpi-card">
-                    <div class="dash-kpi-lbl">Economia CRM</div>
-                    <div class="dash-kpi-val" style="color: #FACC15;">+R$ 4.8k</div>
-                    <div style="font-size: 0.62rem; color: #94A3B8;">Por ano no bolso</div>
-                  </div>
-                </div>
-
-                <div style="font-size: 0.68rem; font-weight: 700; color: #94A3B8; margin-bottom: 4px; text-transform: uppercase;">
-                  Últimas Cotações Triadas & Encaminhadas:
-                </div>
-                <div class="dash-feed-list">
-                  <div class="dash-feed-row">
-                    <span><strong>Juliana M.</strong> · Porto Seguro (2 Ad + 1 Ch)</span>
-                    <span style="color: #34D399; font-weight: 700;">Pronto p/ Maristela</span>
-                  </div>
-                  <div class="dash-feed-row">
-                    <span><strong>Roberto C.</strong> · Paris & Itália (Lua de Mel)</span>
-                    <span style="color: #38BDF8; font-weight: 700;">Emissão VIP</span>
-                  </div>
-                  <div class="dash-feed-row">
-                    <span><strong>Aline P.</strong> · Cruzeiro Réveillon (4 Amigas)</span>
-                    <span style="color: #FACC15; font-weight: 700;">Bloqueio Salvo</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 11: AUDITORIA FINANCEIRA (SEM PREÇO REVELADO!)
-        =========================================== -->
-        <section class="deck-slide" data-slide="11">
-          <div class="slide-kicker">
-            <span class="slide-kicker-badge">AUDITORIA CONTÁBIL</span>
-            <span class="kicker-sep">/</span>
-            <span>O CUSTO DA INEFICIÊNCIA</span>
-          </div>
-          <h2 class="proposal-h2">A MATEMÁTICA DO SEU CAIXA: POR QUE ESTA É UMA DECISÃO DE PURO LUCRO</h2>
-          <p class="proposal-desc">
-            Coloque os números na ponta do lápis. Não existe nenhuma alternativa no mercado que preserve tanto o seu caixa.
-          </p>
-
-          <div class="grid-3" style="margin-bottom: 1.5rem;">
-            <!-- Opção 1 -->
-            <div class="card-clean">
-              <span style="font-size: 0.7rem; font-weight: 700; color: var(--danger); text-transform: uppercase;">Opção Tradicional</span>
-              <h4 class="card-title" style="margin-top: 4px;">Vendedora CLT</h4>
-              <div style="font-size: 1.5rem; font-weight: 800; color: var(--danger); margin: 6px 0;">R$ 42.000<span style="font-size: 0.8rem;">/ano</span></div>
-              <p class="card-desc">Salário, encargos, 13º, férias, atestados e atende apenas 8 horas por dia (não atende domingos).</p>
-            </div>
-
-            <!-- Opção 2 -->
-            <div class="card-clean">
-              <span style="font-size: 0.7rem; font-weight: 700; color: var(--danger); text-transform: uppercase;">Software Desconectado</span>
-              <h4 class="card-title" style="margin-top: 4px;">CRM Antigo Atual</h4>
-              <div style="font-size: 1.5rem; font-weight: 800; color: var(--danger); margin: 6px 0;">R$ 4.800<span style="font-size: 0.8rem;">/ano</span></div>
-              <p class="card-desc">Custo fixo mensal de R$ 400 jogado no lixo: não atende ninguém e gera digitação manual.</p>
-            </div>
-
-            <!-- Opção 3: Sistema Autônomo -->
-            <div class="card-clean card-clean--dark" style="border-color: var(--azul-vibrant); box-shadow: 0 10px 25px rgba(0, 51, 153, 0.2);">
-              <span style="font-size: 0.7rem; font-weight: 800; color: var(--accent-yellow); text-transform: uppercase;">A Solução Inteligente</span>
-              <h4 class="card-title" style="margin-top: 4px;">Sistema Autônomo</h4>
-              <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; margin: 6px 0;">Ativação Chave na Mão</div>
-              <p class="card-desc" style="color: #CBD5E1;">Atendimento 24/7, R$ 0 de salário e CRM incluso cortando R$ 4.800/ano do seu custo fixo.</p>
-            </div>
-          </div>
-
-          <div style="background: var(--accent-emerald-soft); border: 1.5px solid var(--accent-emerald-border); border-radius: var(--radius-sm); padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <span style="font-size: 0.85rem; color: var(--accent-emerald-text);">
-              <strong>Fato Contábil Inegável:</strong> Apenas cancelando o CRM antigo de R$ 400/mês, a loja já economiza <strong>R$ 4.800,00 por ano</strong> — valor que sozinho já cobre a ativação do sistema e ainda coloca lucro líquido no caixa.
-            </span>
-            <span style="font-weight: 800; color: var(--accent-emerald-text); font-size: 0.95rem; white-space: nowrap;">+R$ 4.800/ano no bolso</span>
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 12: O PACTO DE COMPROMETIMENTO (GATE CHECKLIST)
-        =========================================== -->
-        <section class="deck-slide" data-slide="12">
-          <div style="text-align: center; max-width: 800px; margin: 0 auto;">
-            <div class="slide-kicker" style="justify-content: center;">
-              <span class="slide-kicker-badge" style="background: #FEF3C7; color: #92400E;">ALINHAMENTO COMERCIAL</span>
-              <span class="kicker-sep">/</span>
-              <span>CONDIÇÃO PRÉVIA DE ATIVAÇÃO</span>
-            </div>
-            
-            <h2 class="proposal-h1" style="font-size: 2.1rem; margin-bottom: 0.5rem;">
-              O PACTO DE COMPROMETIMENTO COMERCIAL
-            </h2>
-            <p class="proposal-desc" style="margin: 0 auto 1.5rem; font-size: 0.9rem;">
-              Maristela, antes de abrirmos os valores e a infraestrutura de ativação imediata, precisamos firmar 3 acordos fundamentais:
+      <div class="slide-body">
+        <div class="split-2col">
+          <div class="copy-col">
+            <span class="kicker-pill">Diagnóstico sob medida · Loja Nova Matão</span>
+            <h1 class="headline">
+              Como parar de perder cotações no WhatsApp e transformar a loja numa <span class="serif-accent">máquina previsível</span> sem contratar outra vendedora CLT.
+            </h1>
+            <p class="lead">
+              Um plano prático de 14 a 21 dias que une pesquisa de público, página própria da loja, triagem inteligente em segundos no WhatsApp e rotina de conteúdo para você só sentar na frente de quem já quer emitir.
             </p>
+          </div>
 
-            <div class="pact-box">
-              <div class="pact-checklist">
-                
-                <!-- Acordo 1 -->
-                <div class="pact-item" id="pactItem1" onclick="togglePact(1)">
-                  <div class="pact-checkbox" id="checkIcon1"></div>
-                  <div class="pact-content">
-                    <div class="pact-content-title">1. EFICÁCIA DA SOLUÇÃO</div>
-                    <div class="pact-content-desc">
-                      Você acredita que este sistema (Tráfego Local + Sofia 24/7 + CRM Nativo) resolve definitivamente o gargalo de mensagens atrasadas e clientes perdidos na sua agência?
-                    </div>
-                  </div>
-                </div>
+          <div class="board-card" style="padding: 26px 22px;">
+            <svg viewBox="0 0 460 320" width="100%" aria-label="Mapa mental central da operação Azul Viagens Matão">
+              <path d="M135,55 C205,55 215,160 285,160" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 4"/>
+              <path d="M135,125 C200,125 215,160 285,160" fill="none" stroke="#0284C7" stroke-width="2"/>
+              <path d="M135,195 C200,195 215,160 285,160" fill="none" stroke="#16A34A" stroke-width="2"/>
+              <path d="M135,265 C205,265 215,160 285,160" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 4"/>
 
-                <!-- Acordo 2 -->
-                <div class="pact-item" id="pactItem2" onclick="togglePact(2)">
-                  <div class="pact-checkbox" id="checkIcon2"></div>
-                  <div class="pact-content">
-                    <div class="pact-content-title">2. PRIORIDADE & URGÊNCIA</div>
-                    <div class="pact-content-desc">
-                      Estancar o vazamento de cotações e bater as metas da Azul com folga é uma prioridade e urgência absoluta para a sua gestão agora?
-                    </div>
-                  </div>
-                </div>
+              <rect x="14" y="34" width="128" height="42" rx="6" fill="#E0F2FE" stroke="#7DD3FC"/>
+              <text x="78" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#0C4A6E">Google &amp; Anúncios</text>
+              <text x="78" y="67" text-anchor="middle" font-size="10" fill="#0369A1">Busca local em Matão</text>
 
-                <!-- Acordo 3 -->
-                <div class="pact-item" id="pactItem3" onclick="togglePact(3)">
-                  <div class="pact-checkbox" id="checkIcon3"></div>
-                  <div class="pact-content">
-                    <div class="pact-content-title">3. DECISÃO DE INÍCIO IMEDIATO</div>
-                    <div class="pact-content-desc">
-                      Se as condições de pagamento e investimento couberem confortavelmente no seu caixa e tiverem retorno garantido, você tem o compromisso de iniciarmos a implementação hoje mesmo?
-                    </div>
-                  </div>
-                </div>
+              <rect x="14" y="104" width="128" height="42" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="78" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#09090B">Página + Conteúdo</text>
+              <text x="78" y="137" text-anchor="middle" font-size="10" fill="#52525B">Filtra antes do clique</text>
 
+              <rect x="14" y="174" width="128" height="42" rx="6" fill="#DCFCE7" stroke="#86EFAC"/>
+              <text x="78" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">Atendente IA 24/7</text>
+              <text x="78" y="207" text-anchor="middle" font-size="10" fill="#166534">Coleta datas &amp; crianças</text>
+
+              <rect x="14" y="244" width="128" height="42" rx="6" fill="#FEF9C3" stroke="#FDE047"/>
+              <text x="78" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#713F12">CRM + Pós-Venda</text>
+              <text x="78" y="277" text-anchor="middle" font-size="10" fill="#854D0E">Reativa base antiga</text>
+
+              <circle cx="358" cy="160" r="68" fill="#0F172A" stroke="#0284C7" stroke-width="2.5"/>
+              <circle cx="358" cy="160" r="78" fill="none" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="358" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Maristela</text>
+              <text x="358" y="168" text-anchor="middle" font-size="11" fill="#7DD3FC">Só recebe ficha</text>
+              <text x="358" y="183" text-anchor="middle" font-size="11" fill="#7DD3FC">pronta pra emitir</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 02 · QUEM TÁ COM VOCÊ (MINHA HISTÓRIA + PROXIMIDADE)
+         =============================================================== -->
+    <section class="slide" data-title="Minha História & Por que Aqui">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> QUEM CONDUZ O PROJETO</span>
+        <span>EXPERIÊNCIA REAL · RUA DE TRÁS</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-2col">
+          <div class="copy-col">
+            <span class="kicker-pill">Bastidores &amp; Visão de Negócio</span>
+            <h2 class="headline-md">
+              Não sou vendedor de robô pronto. Junto <span class="serif-accent">copy, tráfego e tecnologia</span> numa mão só.
+            </h2>
+            <p class="lead">
+              Empreendo nos bastidores do digital há vários anos em operações próprias, coproduções e negócios locais. E como moro literalmente na rua de trás da sua loja e quase vim trabalhar no seu balcão, eu já conheço a dor real de quem atende pacote todo dia.
+            </p>
+            <div class="postit blue">
+              <strong>Por que desenhei esse projeto aqui pra Matão</strong>
+              Transformar a Azul Viagens Matão no meu Case Piloto de turismo de perto, validando tudo com você na loja e reabrindo a visão estratégica que você e seu marido comentaram antes.
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 14px;">
+            <div class="postit yellow">
+              <strong>01 · Copywriting &amp; Narrativa de Venda</strong>
+              Pesquisa profunda de público, roteiros de vídeo, anúncios e scripts que fazem a família de Matão sentir confiança antes de mandar mensagem.
+            </div>
+            <div class="postit green">
+              <strong>02 · Tráfego Pago Local (Google &amp; Meta)</strong>
+              Vivência real em campanhas regionais buscando o menor custo por conversa qualificada no WhatsApp, sem queimar verba com clique curioso.
+            </div>
+            <div class="board-card">
+              <strong style="display:block; font-size: 13.5px; margin-bottom: 4px;">03 · Páginas, CRM &amp; Agentes de IA Próprios</strong>
+              <span style="font-size: 13px; color: var(--ink-2);">Desenvolvo páginas sob medida e configuro atendimento humanizado integrado ao WhatsApp para você não depender de três fornecedores que não se falam.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 03 · PROVAS REAIS DE QUEM JÁ EXECUTOU (SEUS PRINTS DO MIRO)
+         =============================================================== -->
+    <section class="slide" data-title="Provas Reais & Resultados">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> HISTÓRICO COMPROVADO</span>
+        <span>CLIQUE EM QUALQUER PRINT PARA AMPLIAR</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+            <div>
+              <h2 class="headline-md">Bastidores reais de <span class="serif-green">vendas, leads e audiência</span></h2>
+            </div>
+            <div class="proof-tabs" role="tablist">
+              <button type="button" class="proof-tab active" data-tab="tab-vendas">Vendas no WhatsApp (3)</button>
+              <button type="button" class="proof-tab" data-tab="tab-ads">Tráfego &amp; Custo por Lead</button>
+              <button type="button" class="proof-tab" data-tab="tab-ig">Coproduções de Marca (3)</button>
+            </div>
+          </div>
+
+          <div class="proof-pane active" id="tab-vendas">
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_wa_678k_contratos.jpg" alt="Print WhatsApp de 23 contratos fechados totalizando R$ 678.990">
               </div>
+              <div class="proof-cap">
+                <strong>23 contratos · R$ 678.990 fechados</strong>
+                Campanhas direcionando direto para WhatsApp e formulário (R$ 17.500 investidos em 9 meses · 176 leads trabalhados).
+              </div>
+            </div>
 
-              <!-- Botão Único para Avançar após Acordo Firmado -->
-              <button class="pact-btn-unlock locked" id="pactBtnUnlock" onclick="proceedToPrice()">
-                <span>Marque os 3 Acordos Acima para Liberar a Proposta</span>
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_wa_9_sistemas_34k.jpg" alt="Print WhatsApp cliente Vanusa com 9 sistemas a R$ 34.990">
+              </div>
+              <div class="proof-cap">
+                <strong>9 fechamentos · Ticket R$ 34.990</strong>
+                Retorno direto no WhatsApp com mais 20 oportunidades quentes sendo trabalhadas na base.
+              </div>
+            </div>
+
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_wa_4_vendas.jpg" alt="Print WhatsApp cliente pedindo para pausar campanha após 4 vendas">
+              </div>
+              <div class="proof-cap">
+                <strong>Campanha pausada por excesso de demanda</strong>
+                Cliente pediu pausa nas campanhas após fechar 4 vendas seguidas para conseguir atender todo mundo com calma.
+              </div>
+            </div>
+          </div>
+
+          <div class="proof-pane two-col" id="tab-ads">
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap" style="height: 290px;">
+                <img src="./assets/prova_meta_ads_143k.jpg" alt="Gerenciador de Anúncios Meta mostrando R$ 3,35 por conversa no WhatsApp">
+              </div>
+              <div class="proof-cap">
+                <strong>143.050 pessoas alcançadas · R$ 3,35 por conversa no WhatsApp</strong>
+                Histórico real de conta local/comercial com R$ 3.495,77 investidos gerando centenas de conversas e cadastros qualificados.
+              </div>
+            </div>
+            <div class="board-card" style="display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+              <span class="kicker-pill">Por que isso importa pra loja</span>
+              <p class="lead" style="font-size: 15px;">
+                Quando a oferta e a triagem estão alinhadas antes do clique, você não precisa de verba gigante em Matão para colocar famílias pedindo orçamento todos os dias no WhatsApp da Azul Viagens.
+              </p>
+              <div class="postit green">
+                <strong>Regra do Jogo:</strong>
+                Conversa barata só vira venda se alguém atender em segundos. Sem processo no WhatsApp, o anúncio só entope o celular.
+              </div>
+            </div>
+          </div>
+
+          <div class="proof-pane" id="tab-ig">
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_ig_taene.png" alt="Antes e Depois Instagram Taene Zaremba de 3.745 para 415 mil seguidores">
+              </div>
+              <div class="proof-cap">
+                <strong>Coprodução: 3.745 → 415 mil seguidores</strong>
+                Posicionamento e narrativa visual que transformaram um perfil de serviço local em autoridade nacional.
+              </div>
+            </div>
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_ig_mikelini.png" alt="Antes e Depois Instagram Mikelini Takino de 1.376 para 702 mil seguidores">
+              </div>
+              <div class="proof-cap">
+                <strong>Coprodução: 1.376 → 702 mil seguidores</strong>
+                Clareza de bio, linha editorial consistente e direcionamento claro pro link de entrada.
+              </div>
+            </div>
+            <div class="proof-box" data-zoom>
+              <div class="proof-img-wrap">
+                <img src="./assets/prova_ig_raquel.png" alt="Antes e Depois Instagram Raquel Sucena de 4 para 364 mil seguidores">
+              </div>
+              <div class="proof-cap">
+                <strong>Coprodução: 4 → 364 mil seguidores</strong>
+                Construção de audiência do zero com formato orgânico pensado para virar cliente.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 04 · ANÁLISE PERSONALIZADA DA AZUL VIAGENS MATÃO HOJE
+         =============================================================== -->
+    <section class="slide" data-title="Raio-X Azul Viagens Matão">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> DIAGNÓSTICO REAL · MATÃO/SP</span>
+        <span>DADOS PUXADOS HOJE NO GOOGLE MAPS &amp; GOOGLE ADS</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-wide">
+          <div class="copy-col">
+            <span class="kicker-pill">Auditoria da Loja Hoje</span>
+            <h2 class="headline-md">
+              A nota 5,0 você já conquistou. Mas hoje tem <span class="serif-red">dois furos visíveis</span> no Google.
+            </h2>
+            <div class="bullet-stack">
+              <div class="bullet-item">
+                <span class="b-dot red"></span>
+                <span><strong>Sem site conectado no Maps:</strong> a ficha da loja aparece sem botão de website (<em>"Adicionar website"</em>), perdendo quem pesquisa <strong>"azul viagens"</strong> (100 a 1 mil buscas/mês aqui em Matão) pro portal nacional.</span>
+              </div>
+              <div class="bullet-item">
+                <span class="b-dot red"></span>
+                <span><strong>Sem loja aberta à noite, sábado à tarde e domingo:</strong> quando a família senta no sofá pra planejar férias, encontra <em>Fechado</em> e zero pré-atendimento no WhatsApp (16) 99715-2302.</span>
+              </div>
+              <div class="bullet-item">
+                <span class="b-dot green"></span>
+                <span><strong>Oportunidade rara em Matão:</strong> <strong>ZERO concorrentes</strong> locais estão anunciando no Google Ads para <em>"agência de viagens matão"</em>, e o clique em <em>"azul viagens"</em> na cidade custa entre <strong>R$ 0,20 e R$ 2,52</strong>.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 12px;">
+            <div class="proof-box" data-zoom style="padding: 10px;">
+              <div class="proof-img-wrap" style="height: 205px;">
+                <img src="./assets/prova_maps_azul_matao.png" alt="Ficha Google Maps Azul Viagens Matão sem botão de site">
+              </div>
+              <div class="proof-cap">
+                <strong>Google Maps hoje: 5,0 ★ (22 avaliações) · Sem botão de Site · Fechado fora do horário comercial</strong>
+              </div>
+            </div>
+            <div class="proof-box" data-zoom style="padding: 10px;">
+              <div class="proof-img-wrap" style="height: 150px;">
+                <img src="./assets/prova_ads_matao_viagens.png" alt="Planejador de palavras-chave Matão SP para Azul Viagens e Passagem Aérea">
+              </div>
+              <div class="proof-cap">
+                <strong>Google Ads (Matão/SP): "azul viagens" 100–1 mil/mês · "passagem aérea" 100–1 mil/mês · "agência"/"pacote" 10–100/mês</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 05 · REALIDADE ATUAL VS MODELO O.S.V. (BOARD PILARES)
+         =============================================================== -->
+    <section class="slide" data-title="Modelo Atual vs Método O.S.V.">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> O RALO SILENCIOSO NO BALCÃO</span>
+        <span>ORGANIZAR · SELECIONAR · VENDER</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
+            <div>
+              <h2 class="headline-md">O problema da loja não é falta de procura. <span class="serif-accent">É falta de filtro antes de você emitir.</span></h2>
+            </div>
+            <div class="postit yellow" style="max-width: 390px;">
+              <strong>Pergunta sincera de balcão:</strong>
+              Quantas cotações chegam no celular enquanto você atende alguém na mesa e esfriam sem resposta rápida?
+            </div>
+          </div>
+
+          <div class="flow-board">
+            <div>
+              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--red-ink); font-weight: 700; display: block; margin-bottom: 10px;">
+                HOJE (MODELO TRADICIONAL — TUDO NO BRAÇO DA MARISTELA)
+              </span>
+              <div class="flow-row" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
+                <div class="flow-node" style="background: #F1F5F9; border: 1px solid #CBD5E1;">Status / Boca a boca<small>Busca no Google solta</small></div>
+                <div class="flow-node" style="background: var(--postit-red); border: 1px solid var(--postit-red-b);">WhatsApp entupido<small>Balcão ocupa seu tempo</small></div>
+                <div class="flow-node" style="background: var(--postit-red); border: 1px solid var(--postit-red-b);">Conversa longa (40 min)<small>Pergunta datas e filhos um a um</small></div>
+                <div class="flow-node" style="background: #FFFFFF; border: 1px solid #CBD5E1;">Cotação sai horas depois<small>À noite ou só segunda</small></div>
+                <div class="flow-node" style="background: #0F172A; color: #FCA5A5;">Silêncio / Compra fora<small>Cliente fecha na internet</small></div>
+              </div>
+            </div>
+
+            <div style="border-top: 1px dashed var(--line-strong); padding-top: 18px;">
+              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--green-ink); font-weight: 700; display: block; margin-bottom: 10px;">
+                COM A ESTRUTURA NOVA (MÉTODO O.S.V. TURISMO — ORGANIZAR · SELECIONAR · VENDER)
+              </span>
+              <div class="flow-row" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
+                <div class="flow-node" style="background: var(--postit-blue); border: 1px solid var(--postit-blue-b);">Google + Conteúdo + Ads<small>Página própria Azul Matão</small></div>
+                <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">Atendente IA em segundos<small>24h inclusive sábado e domingo</small></div>
+                <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">Coleta inteligente Azul<small>Destino, datas, adultos e crianças</small></div>
+                <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b);">Ficha mastigada no CRM<small>Lead ciente da faixa em 10x</small></div>
+                <div class="flow-node" style="background: #14532D; color: #FFFFFF;">Maristela só emite &amp; fecha<small>Só entra quando vale a pena</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 06 · OS 4 PILARES (TABELA MIRO CONECTADA A CAIXAS VERDES)
+         =============================================================== -->
+    <section class="slide" data-title="Os 4 Pilares do Sistema">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> ARQUITETURA DOS 4 PILARES</span>
+        <span>ESTÉTICA MAPA MENTAL · ESTRUTURA COMPLETA</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <h2 class="headline-md">Os 4 pilares conectados trabalhando juntos pela loja:</h2>
+
+          <div class="infinity-stage">
+            <table class="miro-table">
+              <thead>
+                <tr>
+                  <th>Pilar</th>
+                  <th>O que entra</th>
+                  <th>Por que importa</th>
+                  <th>Resultado na loja</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Pesquisa, Google &amp; Página</td>
+                  <td>Estudo do público de Matão + Maps com botão de site + Página própria de cotação</td>
+                  <td>Quem busca <em>"azul viagens"</em> ou pacotes encontra sua loja, não um link genérico</td>
+                  <td>Mais pedidos certos entrando toda semana</td>
+                </tr>
+                <tr>
+                  <td>2. Conteúdo &amp; Anúncios Locais</td>
+                  <td>Motor de roteiros p/ Reels + Anúncios segmentados em Matão e região (10x sem juros)</td>
+                  <td>Para de depender só do balcão de rua e do Status do WhatsApp</td>
+                  <td>Fluxo contínuo de famílias pedindo viagem</td>
+                </tr>
+                <tr>
+                  <td>3. IA de Atendimento 24/7</td>
+                  <td>Atendente humanizada no WhatsApp coletando destino, datas, crianças e documentos</td>
+                  <td>Acaba com fila de espera de horas, inclusive à noite e domingo</td>
+                  <td>Você não perde cliente por demora</td>
+                </tr>
+                <tr>
+                  <td>4. CRM Integrado &amp; LTV</td>
+                  <td>Funil Kanban automático + pós-venda de retorno e reativação de feriados</td>
+                  <td>Substitui CRM solto de ~R$ 400/mês e resgata quem já viajou com você</td>
+                  <td>Venda previsível sem contratar outra CLT</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <svg class="bezier-bridge" viewBox="0 0 74 340" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,62 C36,62 38,44 74,44" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+              <path d="M0,145 C36,145 38,125 74,125" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+              <path d="M0,228 C36,228 38,215 74,215" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+              <path d="M0,305 C36,305 38,302 74,302" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+            </svg>
+
+            <div class="green-stack">
+              <div class="green-box">• GERA DEMANDA NA CIDADE<br>• AUTORIDADE NA BUSCA LOCAL</div>
+              <div class="green-box">• ATRAI FAMÍLIAS COM CAIXA<br>• QUALIFICA ANTES DO CLIQUE</div>
+              <div class="green-box">• RESPONDE EM SEGUNDOS 24/7<br>• COLETA IDADE DE CRIANÇAS AZUL<br>• RECOLHE DADOS E DOCUMENTOS</div>
+              <div class="green-box">• CORTA CRM SOLTO (~R$ 4.800/ANO)<br>• REATIVA CLIENTES ANTIGOS<br>• PREVISIBILIDADE PRO BALCÃO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 07 · MAPA EM POST-ITS (ARQUITETURA PONTA A PONTA)
+         =============================================================== -->
+    <section class="slide" data-title="Fluxo Completo em Post-its">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> VISÃO PANORÂMICA DO FLUXO</span>
+        <span>DO ANÚNCIO AO PÓS-VENDA</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+            <h2 class="headline-md">Como cada lead percorre a esteira no <span class="serif-accent">dia a dia da loja</span>:</h2>
+          </div>
+
+          <div class="flow-board" style="padding: 28px 22px;">
+            <div class="flow-row">
+              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
+                1. Fontes Locais
+                <small>Google Maps, Ads &amp; Instagram da loja</small>
+              </div>
+              <div class="flow-node" style="background: var(--postit-blue); border: 1px solid var(--postit-blue-b);">
+                2. Página Azul Matão
+                <small>Qualifica interesse por destino/pacote</small>
+              </div>
+              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
+                3. Agente IA WhatsApp
+                <small>Acolhe em segundos sem parecer robô</small>
+              </div>
+              <div class="flow-node" style="background: var(--postit-yellow); border: 1px solid var(--postit-yellow-b);">
+                4. Triagem + Docs
+                <small>Datas, adultos, crianças e dados do pacote</small>
+              </div>
+              <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b);">
+                5. CRM Kanban
+                <small>Ficha pronta cai direto na coluna certa</small>
+              </div>
+              <div class="flow-node" style="background: #0F172A; color: #FFFFFF;">
+                6. Maristela Fecha
+                <small>Só emite tarifa oficial &amp; fecha contrato</small>
+              </div>
+              <div class="flow-node" style="background: var(--postit-green); border: 1px solid var(--postit-green-b); font-size: 16px;">
+                $$
+                <small>Pacote fechado</small>
+              </div>
+            </div>
+
+            <div class="flow-sub">
+              <div class="postit blue">
+                <strong>Ramo A · Quem ainda tá pesquisando</strong>
+                Se o cliente pediu cotação mas não fechou no dia, o sistema faz follow-up educado automático para não deixar o orçamento morrer na conversa.
+              </div>
+              <div class="postit green">
+                <strong>Ramo B · Pós-Viagem &amp; Reativação de Carteira</strong>
+                Na volta da viagem: pede avaliação 5 estrelas pro Google Maps da loja e aciona quem viajou há 6–12 meses antes dos feriados e férias seguintes.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 08 · SIMULAÇÃO AO VIVO WHATSAPP (3 PERFIS AZUL)
+         =============================================================== -->
+    <section class="slide" data-title="Simulação Ao Vivo no WhatsApp">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> NA PRÁTICA · ZERO CARA DE ROBÔ</span>
+        <span>CLIQUE NOS 3 PERFIS PARA TESTAR</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="wa-sim-grid">
+          <div class="copy-col">
+            <span class="kicker-pill">Linguagem Consultiva Real</span>
+            <h2 class="headline-md">Como o cliente conversa antes de chegar <span class="serif-accent">pronto</span> na sua mão.</h2>
+            <p class="lead" style="font-size: 14.5px;">
+              Mensagens curtas, sem emojis artificiais, aplicando regras da Azul (como idade exata das crianças para gratuidade) e ancorando o parcelamento em 10x antes da emissão.
+            </p>
+            <div class="wa-list">
+              <button type="button" class="wa-case-btn active" data-case="portoseguro">
+                <strong>1. Juliana · Porto Seguro com Criança (6 anos)</strong>
+                <span>Coleta regra infantil + perfil All Inclusive</span>
               </button>
+              <button type="button" class="wa-case-btn" data-case="europa">
+                <strong>2. Roberto · Lua de Mel Paris &amp; Itália</strong>
+                <span>Roteiro personalizado · Casal em Setembro</span>
+              </button>
+              <button type="button" class="wa-case-btn" data-case="domingo">
+                <strong>3. Aline · Cruzeiro às 20h15 de Domingo</strong>
+                <span>Recupera cliente enquanto a loja tá fechada</span>
+              </button>
+            </div>
+          </div>
 
-              <div style="margin-top: 1rem;">
-                <button style="background: none; border: none; font-size: 0.75rem; color: #94A3B8; text-decoration: underline; cursor: pointer;" onclick="showThankYou()">
-                  Tenho dúvidas / Não é o momento para a minha franquia
-                </button>
+          <div class="wa-phone">
+            <div class="wa-head">
+              <div>
+                <strong id="wa-head-name">Juliana Mendes · Porto Seguro (Família)</strong>
+                <small id="wa-head-sub">Triagem completa com regra de criança Azul</small>
               </div>
+              <span style="font-family: var(--f-mono); font-size: 10px; background: rgba(255,255,255,0.16); padding: 3px 8px; border-radius: 99px;">ONLINE</span>
+            </div>
+            <div class="wa-chat" id="wa-chat-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <div class="thankyou-card" id="thankyouBox">
-                <div style="font-size: 1.1rem; font-weight: 800; color: var(--ink-dark); margin-bottom: 6px;">MUITO OBRIGADO PELA SUA TRANSPARÊNCIA, MARISTELA!</div>
-                <p style="font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.5; max-width: 520px; margin: 0 auto;">
-                  Compreendemos perfeitamente. Respeitamos o momento da sua filial da Azul Viagens. Caso no futuro decida que é a hora de automatizar a triagem e desfogar o seu balcão, estaremos 100% à sua disposição.
+    <!-- ===============================================================
+         SLIDE 09 · CRONOGRAMA EM 14 A 21 DIAS (4 MARCOS CLAROS)
+         =============================================================== -->
+    <section class="slide" data-title="Cronograma 14 a 21 Dias">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> IMPLEMENTAÇÃO CHAVE NA MÃO</span>
+        <span>VOCÊ NÃO PARA O BALCÃO</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <h2 class="headline-md">Como colocamos tudo rodando entre <span class="serif-accent">14 e 21 dias</span> com você aqui na loja:</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+            <div class="board-card">
+              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 01 · DIAS 1–4</span>
+              <h3 style="font-size: 16px; margin: 8px 0;">Pesquisa, Oferta &amp; Google Maps</h3>
+              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
+                Call rápida de alinhamento de pacotes que dão mais margem + ajuste da ficha do Google Maps com site ligado e revisão das dores locais de Matão.
+              </p>
+            </div>
+
+            <div class="board-card">
+              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 02 · DIAS 5–10</span>
+              <h3 style="font-size: 16px; margin: 8px 0;">Página Própria, Roteiros &amp; Ads</h3>
+              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
+                Criação da página de entrada da Azul Viagens Matão + roteiros iniciais de conteúdo orgânico + campanhas configuradas no Google/Meta na sua conta.
+              </p>
+            </div>
+
+            <div class="board-card">
+              <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); font-weight: 600;">MARCO 03 · DIAS 11–16</span>
+              <h3 style="font-size: 16px; margin: 8px 0;">Agente IA &amp; CRM no WhatsApp</h3>
+              <p style="font-size: 13px; color: var(--ink-2); line-height: 1.48;">
+                Treinamento do agente com a voz e regras da loja (crianças, bagagem, 10x, documentos) ligado direto ao funil visual Kanban sem digitação manual.
+              </p>
+            </div>
+
+            <div class="board-card dark">
+              <span style="font-family: var(--f-mono); font-size: 11px; color: #7DD3FC; font-weight: 600;">MARCO 04 · DIAS 17–21</span>
+              <h3 style="font-size: 16px; margin: 8px 0; color: #FFFFFF;">Testes Reais &amp; Calibragem na Loja</h3>
+              <p style="font-size: 13px; color: #CBD5E1; line-height: 1.48;">
+                Simulações comigo na sua frente ajustando cada resposta até a entrega oficial rodando, e mais acompanhamento próximo dos primeiros leads reais.
+              </p>
+            </div>
+          </div>
+
+          <div class="postit green" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+              <strong>Posse 100% sua desde o Dia 1:</strong>
+              Todas as contas, domínio, CRM, fluxos e conta de anúncios ficam no nome da Azul Viagens Matão. Você nunca fica refém de fornecedor.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 10 · AS 2 PERGUNTAS ESCONDIDAS ANTES DO PREÇO (BOARD PILARES)
+         =============================================================== -->
+    <section class="slide" data-title="Alinhamento Antes do Preço">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> ALINHAMENTO SINCERO</span>
+        <span>CLIQUE PARA REVELAR ANTES DE FALAR DE VALOR</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <div style="text-align: center; max-width: 68ch; margin: 0 auto 10px;">
+            <span class="kicker-pill" style="margin: 0 auto 12px;">Antes de abrirmos números</span>
+            <h2 class="headline-md">Duas perguntas diretas de sócio para sócia:</h2>
+          </div>
+
+          <div class="gate-cards">
+            <button type="button" class="hidden-q">
+              <span class="q-mask">Pergunta 01 · Clique para revelar</span>
+              <p class="q-placeholder">[ Clique aqui durante a conversa para abrir a primeira pergunta ]</p>
+              <p class="q-real">“Olhando toda essa estrutura funcionando pra loja, você acredita que isso resolve o acúmulo de cotações e o gargalo de vocês hoje?”</p>
+              <span style="font-size: 12px; color: var(--ink-dim);">Se não resolver, nem faz sentido avançarmos.</span>
+            </button>
+
+            <button type="button" class="hidden-q">
+              <span class="q-mask">Pergunta 02 · Clique para revelar</span>
+              <p class="q-placeholder">[ Clique aqui durante a conversa para abrir a segunda pergunta ]</p>
+              <p class="q-real">“E se a gente chegar em um formato que encaixe no caixa da loja hoje, você topa colocar isso pra rodar comigo agora?”</p>
+              <span style="font-size: 12px; color: var(--ink-dim);">Alinhado isso, vamos para a conta real no papel.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 11 · VALOR VS PREÇO & CUSTOS TRANSPARENTES (PASS-THROUGH)
+         =============================================================== -->
+    <section class="slide" data-title="Valor vs Preço & Transparência">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> CONTA REAL DO CAIXA</span>
+        <span>VALOR É O QUANTO VALE · PREÇO É O QUANTO VOCÊ PAGA</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-2col">
+          <div class="copy-col">
+            <h2 class="headline-md">
+              <span class="serif-accent">Valor</span> é o quanto a estrutura traz pro seu balcão. <span style="font-weight: 500; color: var(--ink-dim);">Preço é o quanto você paga para colocar no ar.</span>
+            </h2>
+
+            <table class="miro-table">
+              <thead>
+                <tr>
+                  <th>Frente se comprada isolada</th>
+                  <th>Freelancer</th>
+                  <th>Agência / CLT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Google Meu Negócio + Página da Loja</td>
+                  <td>R$ 1.800 – R$ 3.200</td>
+                  <td>R$ 5.000+</td>
+                </tr>
+                <tr>
+                  <td>Copy, Pesquisa de Público &amp; Conteúdo</td>
+                  <td>R$ 1.500/mês</td>
+                  <td>R$ 4.000+/mês</td>
+                </tr>
+                <tr>
+                  <td>Agente IA WhatsApp + Integração CRM</td>
+                  <td>R$ 3.000 + mensalidade</td>
+                  <td>R$ 7.000+</td>
+                </tr>
+                <tr>
+                  <td>Nova Vendedora CLT no Balcão</td>
+                  <td>—</td>
+                  <td>~R$ 3.500/mês (+ encargos)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: grid; gap: 14px;">
+            <div class="postit green">
+              <strong>Onde seu caixa já economiza hoje:</strong>
+              Se você substitui aquele CRM solto que custa cerca de <strong>R$ 400/mês</strong> (quase <strong>R$ 4.800/ano</strong>) e evita contratar mais uma folha fixa de ~R$ 3.500/mês só pra filtrar WhatsApp, a conta já vira a favor da loja.
+            </div>
+
+            <div class="board-card">
+              <span class="kicker-pill" style="margin-bottom: 10px;">Transparência Total · Sem Caixa Preta</span>
+              <div class="bullet-stack">
+                <div class="bullet-item">
+                  <span class="b-dot"></span>
+                  <span><strong>Tokens de IA, WhatsApp API &amp; Anúncios:</strong> ficam conectados direto na conta e cartão da Azul Viagens Matão com teto travado, zero taxa escondida nem margem minha em cima de token.</span>
+                </div>
+                <div class="bullet-item">
+                  <span class="b-dot green"></span>
+                  <span><strong>Retorno simples de balcão:</strong> num único pacote médio de R$ 7 mil a R$ 15 mil que deixar de esfriar no WhatsApp, o sistema já se pagou.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 12 · INVESTIMENTO SOB MEDIDA & LIBERDADE NO DIA 31+
+         =============================================================== -->
+    <section class="slide" data-title="Investimento Case Piloto & Próximo Passo">
+      <div class="slide-top-bar">
+        <span class="slide-top-left"><span class="dot-azul"></span> PROPOSTA CASE PILOTO · MATÃO</span>
+        <span>SEM FIDELIDADE PRESA NO DIA 31+</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="full-col">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <h2 class="headline-md">Proposta fechada para rodarmos agora na <span class="serif-accent">Azul Viagens Matão</span>:</h2>
+            </div>
+            <span class="kicker-pill">Entrega em 14 a 21 dias · Case Piloto Turismo</span>
+          </div>
+
+          <div class="press-grid-3">
+            <div class="press-card">
+              <div class="press-paper">
+                <div class="press-tag">IMPLEMENTAÇÃO COMPLETA</div>
+                <div class="press-title">R$ 3.500 fechados</div>
+                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5; margin-bottom: 10px;">
+                  Engloba os 4 Pilares completos rodando no ar: Pesquisa + Google Maps + Página da Loja + Roteiros/Ads + Agente IA WhatsApp + CRM conectado + Calibragem presencial comigo aqui.
+                </p>
+                <div class="postit yellow" style="padding: 10px 12px; font-size: 12.5px;">
+                  <strong>Condição pra start imediato:</strong>
+                  R$ 2.000 de entrada para iniciar hoje + R$ 1.500 na entrega funcionando (ou parcelamento combinado).
+                </div>
+              </div>
+              <div class="press-foot">
+                Referência de entrada Case Piloto local (sem valor inflado).
+              </div>
+            </div>
+
+            <div class="press-card">
+              <div class="press-paper">
+                <div class="press-tag">DIA 31+ · VOCÊ NO CONTROLE</div>
+                <div class="press-title">Zero fidelidade forçada</div>
+                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5;">
+                  Depois que a máquina estiver rodando na loja e sua equipe treinada, você escolhe livremente:
+                  <br><br>• <strong>Tocar sozinha</strong> com posse total de tudo;
+                  <br>• Ou seguir com <strong>Acompanhamento Mensal</strong> (Cérebro Auxiliar / Tráfego &amp; Conteúdo) se quiser eu otimizando todo mês.
                 </p>
               </div>
-
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 13: PREÇO, FAST-ACTION & FAQ MATADOR DE MICRO-OBJEÇÕES
-             (DESIGN SYSTEM IDÊNTICO AO DE CAMILA MORAES)
-        =========================================== -->
-        <section class="deck-slide" data-slide="13">
-          <div style="text-align: center;">
-            <div class="slide-kicker" style="justify-content: center;">
-              <span class="slide-kicker-badge" style="background: var(--accent-emerald-soft); color: var(--accent-emerald-text);">PROPOSTA OFICIAL</span>
-              <span class="kicker-sep">/</span>
-              <span>START IMEDIATO</span>
-            </div>
-
-            <!-- BADGE OFICIAL -->
-            <div class="badge-special-today">
-              CONDIÇÃO ESPECIAL DE FECHAMENTO HOJE
-            </div>
-            
-            <h2 class="proposal-h1" style="margin-bottom: 0.35rem; font-size: 2.1rem; line-height: 1.15;">
-              A DECISÃO COMERCIAL MAIS LUCRATIVA DO SEU ANO
-            </h2>
-            <p class="proposal-desc" style="margin: 0 auto 1.15rem auto; max-width: 700px; font-size: 0.88rem; line-height: 1.45;">
-              Tudo pronto e rodando na sua agência em 7 dias com acompanhamento técnico prioritário e condições claras de investimento:
-            </p>
-
-            <!-- Card de Investimento no Padrão Business Proposal -->
-            <div class="price-box-card" style="max-width: 660px; margin: 0 auto; background: var(--ink-dark); border-radius: var(--radius-card); padding: 1.4rem 2rem; text-align: left; color: #FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,0.25);">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 10px;">
-                <div>
-                  <span style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-yellow); font-weight: 700;">Setup Completo Chave na Mão</span>
-                  <div class="price-main-val" style="font-size: 2.4rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.04em; line-height: 1.1; margin-top: 2px;">
-                    R$ 3.500<span style="font-size: 1.1rem; color: #94A3B8;">,00</span>
-                  </div>
-                  <div style="font-size: 0.78rem; color: var(--accent-yellow); font-weight: 700; margin-top: 3px;">À vista no PIX hoje</div>
-                </div>
-                <div style="text-align: right;">
-                  <span style="font-size: 0.68rem; color: #94A3B8; text-decoration: line-through;">Valor de Mercado</span>
-                  <div style="font-size: 0.92rem; font-weight: 700; color: #E2E8F0;">R$ 15.000,00</div>
-                  <div style="font-size: 0.68rem; color: #10B981; font-weight: 700; margin-top: 2px;">Economia de R$ 11.500</div>
-                </div>
-              </div>
-
-              <div style="background: rgba(255, 255, 255, 0.08); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.81rem; line-height: 1.55; color: #F8FAFC; margin-bottom: 0.85rem; border: 1px solid rgba(255, 255, 255, 0.1);">
-                <div style="font-weight: 800; color: #FFFFFF; margin-bottom: 6px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: space-between;">
-                  <span>Condições Oficiais de Pagamento:</span>
-                  <span style="font-size: 0.65rem; background: rgba(16, 185, 129, 0.25); color: #34D399; padding: 2px 8px; border-radius: 4px; font-weight: 700;">Zero Fricção de Caixa</span>
-                </div>
-                • <strong>Opção 1 · À Vista / Entrada + Saldo:</strong> R$ 3.500,00 à vista no PIX hoje (ou R$ 2.000,00 de entrada hoje + R$ 1.500,00 em 30 dias após o sistema rodando).<br>
-                • <strong>Opção 2 · Parcelamento Facilitado:</strong> <span style="color: var(--accent-yellow); font-weight: 800; font-size: 0.88rem;">4x de R$ 1.200,00</span> mensais (investimento diluído sem pesar no caixa — amortizado 100% pelo cancelamento do software antigo).
-              </div>
-
-              <div style="border-top: 1px dashed rgba(255,255,255,0.18); padding-top: 0.75rem; font-size: 0.82rem; font-weight: 700; color: var(--accent-yellow); text-align: center;">
-                1 único pacote de viagem recuperado no WhatsApp já paga 100% da implementação.
+              <div class="press-foot">
+                Você nunca fica presa pagando mensalidade sem ver resultado.
               </div>
             </div>
 
-            <!-- Presente de Ação Imediata (Fast-Action Box) -->
-            <div style="max-width: 660px; margin: 0 auto;">
-              <div class="fast-action-box">
-                <svg class="icon-svg" style="width: 18px; height: 18px; color: #B45309; flex-shrink: 0; margin-top: 2px;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                <div style="font-size: 0.79rem; color: #78350F; line-height: 1.45;">
-                  <strong>Presente de Ação Imediata (Start Hoje):</strong> Fechando e dando o start hoje, eu realizo a configuração e rodo o <strong>primeiro disparo de reativação da sua base antiga de clientes sem custo extra de anúncio</strong>, além de acompanhar os primeiros 30 dias presencialmente na sua agência!
-                </div>
+            <div class="press-card">
+              <div class="press-paper">
+                <div class="press-tag">VISÃO DE EXPANSÃO</div>
+                <div class="press-title">O próximo passo com vocês</div>
+                <p style="font-size: 13px; color: var(--ink-2); line-height: 1.5;">
+                  Validando redondinho aqui em Matão, temos o <strong>case real funcionando</strong> para o projeto que seu marido mesmo comentou antes: levar essa mesma arquitetura para outras franquias da rede e agências de turismo.
+                </p>
               </div>
-
-              <!-- FAQ Matador de Micro-Objeções (Grid de 4 Cards) -->
-              <div class="faq-grid">
-                
-                <!-- FAQ 1 -->
-                <div class="faq-card">
-                  <div class="faq-question">
-                    <span style="color: var(--azul-brand);">P:</span> Preciso de muita verba para anúncios locais?
-                  </div>
-                  <div class="faq-answer">
-                    Não! No tráfego local de Matão e região, com apenas R$ 15 a R$ 20 por dia já cobrimos a cidade e atraímos de 15 a 25 famílias qualificadas buscando pacotes em 10x sem juros.
-                  </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-card">
-                  <div class="faq-question">
-                    <span style="color: var(--azul-brand);">P:</span> Vou precisar mexer em tecnologia ou servidor?
-                  </div>
-                  <div class="faq-answer">
-                    Zero esforço técnico para você. Eu sou o seu parceiro de bastidores: assumo 100% da infraestrutura, servidor 24/7 dedicado e calibração de prompts. Você e o balcão só entram para fechar os pacotes.
-                  </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-card">
-                  <div class="faq-question">
-                    <span style="color: var(--azul-brand);">P:</span> E se o cliente fizer uma pergunta muito específica?
-                  </div>
-                  <div class="faq-answer">
-                    A Sofia é treinada para triagem consultiva. Se surgir um roteiro complexo ou fora do padrão, ela faz a passagem de bastão imediata avisando que a Maristela já está consultando as melhores condições no sistema da Azul para responder agora.
-                  </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-card">
-                  <div class="faq-question">
-                    <span style="color: var(--azul-brand);">P:</span> Por que a entrada de R$ 2.000 e o saldo só após 30 dias?
-                  </div>
-                  <div class="faq-answer">
-                    Porque temos total confiança no resultado. Só o cancelamento do seu CRM antigo já economiza R$ 4.800 no ano (R$ 400/mês), o que cobre todo o investimento e ainda sobra lucro limpo de R$ 1.300 no seu caixa.
-                  </div>
-                </div>
-
+              <div class="press-foot">
+                Primeiro geramos caixa na loja. Depois escalamos juntos.
               </div>
-
-              <!-- Faixa Contábil Inabalável -->
-              <div style="margin-top: 10px; background: var(--accent-emerald-soft); border: 1px solid var(--accent-emerald-border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.76rem; color: var(--accent-emerald-text); text-align: center; font-weight: 600;">
-                <svg class="icon-svg" style="width: 14px; height: 14px; color: var(--accent-emerald-text); vertical-align: -2px; margin-right: 4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> <strong>A Matemática Inabalável do Seu Caixa:</strong> O cancelamento do seu CRM antigo economiza <strong>R$ 4.800/ano</strong>, cobrindo todo o investimento de R$ 3.500 e ainda deixando <strong>+R$ 1.300,00 de sobra líquida</strong> no caixa da agência!
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================
-             SLIDE 14: PROPOSTA COMERCIAL OFICIAL DE PRESTAÇÃO DE SERVIÇOS
-             (DOCUMENTO FORMAL EXECUTIVO - IDÊNTICO AO SLIDE 14 DE CAMILA MORAES)
-        =========================================== -->
-        <section class="deck-slide" data-slide="14">
-          <h2 class="proposal-h2" style="margin-bottom: 0.35rem;">PROPOSTA COMERCIAL OFICIAL DE PRESTAÇÃO DE SERVIÇOS</h2>
-          <p class="proposal-desc" style="margin-bottom: 1rem;">
-            Documento executivo formalizado contendo quadro de entregáveis, investimentos e cronograma operacional:
-          </p>
-
-          <div class="doc-preview-wrapper">
-            <div class="doc-sheet">
-              
-              <!-- Tabela de Cabecalho / Identificacao das Partes -->
-              <table class="doc-meta-table">
-                <tr>
-                  <td style="width: 55%; border-right: 2px solid #003399; background: #F8FAFC;">
-                    <div style="font-size: 0.65rem; font-weight: 800; color: #0052CC; text-transform: uppercase; letter-spacing: 0.05em;">PRESTADOR DE SERVIÇOS</div>
-                    <div style="font-size: 1.05rem; font-weight: 800; color: #003399; margin: 2px 0;">Lucas · Estruturação Comercial & Automação Inteligente</div>
-                    <div style="font-size: 0.72rem; color: #475569;">Assessoria em Vendas & Aquisição para Franquias de Turismo · Matão/SP</div>
-                    <div style="font-size: 0.72rem; color: #0F172A; font-weight: 600; margin-top: 2px;">WhatsApp Direto: (11) 95762-2191</div>
-                  </td>
-                  <td style="width: 45%;">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
-                      <span style="font-size: 0.68rem; font-weight: 800; color: #64748B;">PROPOSTA Nº:</span>
-                      <strong style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #003399;">2026-AVM01</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
-                      <span style="font-size: 0.68rem; font-weight: 800; color: #64748B;">DATA DE EMISSÃO:</span>
-                      <span style="font-size: 0.72rem; color: #0F172A;">13 de Novembro de 2026</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
-                      <span style="font-size: 0.68rem; font-weight: 800; color: #64748B;">VALIDADE:</span>
-                      <span style="font-size: 0.72rem; color: #10B981; font-weight: 700;">7 dias úteis</span>
-                    </div>
-                    <div style="border-top: 1px dashed #CBD5E1; padding-top: 4px; margin-top: 4px;">
-                      <div style="font-size: 0.65rem; font-weight: 800; color: #64748B;">CONTRATANTE:</div>
-                      <strong style="font-size: 0.78rem; color: #003399;">Maristela</strong> <span style="font-size: 0.7rem; color: #475569;">(Azul Viagens Matão · Franquia de Turismo)</span>
-                    </div>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Secao 1: Objeto -->
-              <div class="doc-section-h3">1. OBJETO DA PROPOSTA</div>
-              <p style="font-size: 0.78rem; color: #334155; line-height: 1.55; margin-bottom: 0.85rem;">
-                A presente proposta estabelece os termos para a criação, implantação técnica, gestão e operação do <strong>Sistema Comercial Autônomo de Alta Conversão</strong> da agência <strong>Azul Viagens Matão</strong>, com foco na triagem imediata de cotações de pacotes turísticos 24/7 no WhatsApp (SDR Sofia), substituição do software desconectado por CRM integrado nativo e geração contínua de famílias qualificadas via tráfego local no Meta Ads e Google Ads.
-              </p>
-
-              <!-- Secao 2: Escopo Completo dos Entregaveis Tabelado -->
-              <div class="doc-section-h3">2. QUADRO DETALHADO DE ENTREGÁVEIS (SETUP CHAVE NA MÃO)</div>
-              
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th style="width: 24%;">Pilar Operacional</th>
-                    <th style="width: 44%;">Entregáveis Contratados</th>
-                    <th style="width: 32%;">Especificações Técnicas & Padrão</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <strong style="color: #0052CC; font-size: 0.8rem;">PILAR 01</strong><br>
-                      <strong style="color: #0F172A;">Atração Qualificada & Tráfego Local</strong>
-                    </td>
-                    <td>
-                      • <strong>Meta Ads (Instagram & Facebook):</strong> Campanhas de pacotes em 10x sem juros para famílias de Matão.<br>
-                      • <strong>Google Ads (Rede de Pesquisa):</strong> Termos de alta intenção ("Azul Viagens Matão", "pacotes resort").<br>
-                      • <strong>Rastreamento FunnelMax:</strong> Atribuição cirúrgica de origem de cada lead no WhatsApp.
-                    </td>
-                    <td>
-                      Segmentação local no raio de Matão e cidades vizinhas. Geração contínua de 15 a 25 novas conversas qualificadas por dia no WhatsApp da agência.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #10B981; font-size: 0.8rem;">PILAR 02</strong><br>
-                      <strong style="color: #0F172A;">Sofia SDR 24/7 (Triagem Humana)</strong>
-                    </td>
-                    <td>
-                      • <strong>Atendimento Imediato em 5s:</strong> Respostas 24 horas por dia sem filas.<br>
-                      • <strong>Cadência Fragmentada:</strong> 1 a 2 linhas por mensagem simulando atendimento consultivo real.<br>
-                      • <strong>Triagem Obrigatória Azul:</strong> Coleta de datas, passageiros e idade exata das crianças.<br>
-                      • <strong>Ancoragem Prévia 10x:</strong> Filtro de valor antes da cotação formal.
-                    </td>
-                    <td>
-                      Eliminação total do ralo de mensagens perdidas à noite e nos domingos. Sofia não usa emojis artificiais e passa a ficha preenchida para a Maristela fechar.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #8B5CF6; font-size: 0.8rem;">PILAR 03</strong><br>
-                      <strong style="color: #0F172A;">CRM Nativo & Economia de Software</strong>
-                    </td>
-                    <td>
-                      • <strong>Pipeline Kanban Integrado:</strong> Ficha automática criada em 2 segundos na coluna "Leads Qualificados".<br>
-                      • <strong>Alerta Imediato no WhatsApp:</strong> Notificação instantânea para a Maristela.<br>
-                      • <strong>Cancelamento do CRM Legado:</strong> Substitui o sistema desconectado atual.
-                    </td>
-                    <td>
-                      <strong>Economia líquida garantida de R$ 4.800,00 por ano</strong> (corte dos R$ 400/mês do CRM antigo), pagando todo o investimento e gerando lucro de caixa.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #F59E0B; font-size: 0.8rem;">PILAR 04</strong><br>
-                      <strong style="color: #0F172A;">Pós-Venda & Máquina de LTV</strong>
-                    </td>
-                    <td>
-                      • <strong>Acolhimento Automático Pós-Viagem:</strong> Mensagem de boas-vindas no retorno.<br>
-                      • <strong>Reativação da Carteira Antiga:</strong> Disparos sazonais em feriados, férias e Réveillon.<br>
-                      • <strong>Vendas Sem Anúncios:</strong> Recuperação de famílias que já compraram antes.
-                    </td>
-                    <td>
-                      Aumento do valor do tempo de vida do cliente (LTV), gerando de R$ 40.000 a R$ 60.000 em vendas adicionais por ano a custo zero de mídia.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #003399; font-size: 0.8rem;">PILAR 05</strong><br>
-                      <strong style="color: #0F172A;">Servidor 24/7 & Presença de 30 Dias</strong>
-                    </td>
-                    <td>
-                      • <strong>Servidor em Nuvem Dedicado:</strong> Hospedagem e infraestrutura técnica 100% pagas por nós.<br>
-                      • <strong>Acompanhamento Presencial de 30 Dias:</strong> Presença física na agência na rua de trás.<br>
-                      • <strong>Calibração Contínua:</strong> Ajuste fino dos prompts da Sofia e apoio nas metas.
-                    </td>
-                    <td>
-                      Suporte presencial exclusivo com deslocamento a pé em 2 minutos. Alinhamento estratégico semanal para garantir que as metas da Azul sejam batidas.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <!-- Secao 3: Quadro de Investimento Tabelado -->
-              <div class="doc-section-h3">3. QUADRO DE INVESTIMENTO & FORMAS DE PAGAMENTO</div>
-              
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th style="width: 28%;">Modalidade Contratual</th>
-                    <th style="width: 44%;">Escopo & Benefícios Inclusos</th>
-                    <th style="width: 28%;">Condição Financeira</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="highlight-row">
-                    <td>
-                      <strong style="color: #003399; font-size: 0.82rem;">Opção 1 · Setup Chave na Mão</strong><br>
-                      <span class="badge-recommended">Recomendado</span>
-                    </td>
-                    <td>
-                      Implantação completa dos 5 pilares: Tráfego Local (Meta + Google Ads) + Sofia SDR 24/7 + CRM Nativo Integrado + Máquina de Pós-Venda + 30 dias de acompanhamento presencial na agência.
-                    </td>
-                    <td>
-                      <strong style="font-size: 1.15rem; color: #003399;">R$ 3.500,00</strong><br>
-                      <span style="font-size: 0.72rem; color: #10B981; font-weight: 700;">Entrada R$ 2.000 via PIX hoje</span><br>
-                      <span style="font-size: 0.68rem; color: #64748B;">Saldo R$ 1.500 em 30 dias</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #0F172A; font-size: 0.82rem;">Opção 2 · Parcelamento Facilitado</strong><br>
-                      <span style="font-size: 0.65rem; background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Fluxo Suave</span>
-                    </td>
-                    <td>
-                      Mesmo escopo chave na mão completo com faturamento mensal diluído sem comprometer capital de giro da agência.
-                    </td>
-                    <td>
-                      <strong style="font-size: 1.15rem; color: #0F172A;">4x de R$ 1.200,00</strong><br>
-                      <span style="font-size: 0.72rem; color: #64748B; font-weight: 600;">Total parcelado: R$ 4.800,00</span><br>
-                      <span style="font-size: 0.68rem; color: #10B981; font-weight: 700;">*Equivale à economia anual do CRM antigo</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong style="color: #0F172A; font-size: 0.82rem;">Retorno Contábil Garantido</strong>
-                    </td>
-                    <td>
-                      Cancelamento da mensalidade do CRM antigo desconectado (economia contábil fixa de R$ 400,00 por mês).
-                    </td>
-                    <td>
-                      <strong style="font-size: 1.05rem; color: #10B981;">+R$ 4.800,00 / ano</strong><br>
-                      <span style="font-size: 0.72rem; color: #10B981; font-weight: 700;">Lucro Líquido no Caixa</span><br>
-                      <span style="font-size: 0.68rem; color: #64748B;">*Cobre 100% da implementação</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <!-- Secao 4: Cronograma Operacional Tabelado -->
-              <div class="doc-section-h3">4. CRONOGRAMA DE ATIVAÇÃO & PRAZOS OPERACIONAIS (SLA)</div>
-              
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th style="width: 18%;">Prazo</th>
-                    <th style="width: 38%;">Fase Operacional</th>
-                    <th style="width: 44%;">Entregável Técnico Validado</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong style="color: #0052CC;">Semana 01</strong></td>
-                    <td><strong>Setup de Servidor & WhatsApp</strong></td>
-                    <td>Servidor 24/7 dedicado ativo, conexão do número oficial do WhatsApp da agência e integração com API.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color: #10B981;">Semana 02</strong></td>
-                    <td><strong>Calibração da Sofia & CRM</strong></td>
-                    <td>Sofia configurada com regras oficiais da Azul Viagens (crianças, voos e hotéis) + Kanban pronto para fichas.</td>
-                  </tr>
-                  <tr>
-                    <td><strong style="color: #8B5CF6;">Semana 03+</strong></td>
-                    <td><strong>Tráfego Ativo & Vendas no Balcão</strong></td>
-                    <td>Campanhas ativas no Meta Ads e Google Ads, cotações triadas em 5s e acompanhamento presencial de fechamento.</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <!-- Secao 5: Termo de Aceite & Assinaturas Tabelado -->
-              <div class="doc-section-h3">5. TERMO DE ACEITE & ASSINATURA DAS PARTES</div>
-              
-              <table class="doc-table" style="margin-bottom: 1.25rem;">
-                <tr>
-                  <td style="width: 50%; padding: 14px; background: #F8FAFC;">
-                    <div style="font-size: 0.68rem; font-weight: 800; color: #64748B; text-transform: uppercase;">CONTRATADO:</div>
-                    <div style="font-size: 0.95rem; font-weight: 800; color: #003399; margin: 4px 0;">Lucas</div>
-                    <div style="font-size: 0.72rem; color: #475569;">Especialista em Estruturação Comercial & Automação Inteligente</div>
-                    <div style="font-size: 0.68rem; color: #10B981; font-weight: 700; margin-top: 4px;">Assinado digitalmente em 13/11/2026</div>
-                  </td>
-                  <td style="width: 50%; padding: 14px; background: #F8FAFC;">
-                    <div style="font-size: 0.68rem; font-weight: 800; color: #64748B; text-transform: uppercase;">CONTRATANTE:</div>
-                    <div style="font-size: 0.95rem; font-weight: 800; color: #003399; margin: 4px 0;">Maristela</div>
-                    <div style="font-size: 0.72rem; color: #475569;">Azul Viagens Matão (Franquia de Turismo)</div>
-                    <div style="font-size: 0.68rem; color: #0052CC; font-weight: 700; margin-top: 4px;">Termo de Aceite via Confirmação Eletrônica</div>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Botao de Acao Oficial -->
-              <div style="text-align: center; margin-top: 1rem;">
-                <a href="https://wa.me/5511957622191?text=Oi%20Lucas!%20Li%20a%20proposta%20comercial%20da%20Azul%20Viagens%20e%20quero%20iniciar%20a%20ativa%C3%A7%C3%A3o!" target="_blank" style="background: #003399; color: #FFFFFF; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 0.88rem; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 16px rgba(0, 51, 153, 0.25); text-transform: uppercase; letter-spacing: 0.02em;">
-                  <span>Aceitar Proposta Comercial & Iniciar pelo WhatsApp</span>
-                  <svg class="icon-svg" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-              </div>
-
             </div>
           </div>
 
-        </section>
-
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 4px;">
+            <span style="font-size: 13.5px; color: var(--ink-2);">
+              Próximo passo prático: definimos hoje a lista dos seus 3 pacotes principais e já começamos o <strong>Marco 01</strong> amanhã.
+            </span>
+            <button type="button" onclick="window.print()" style="background: #0F172A; color: #FFFFFF; font-size: 13.5px; font-weight: 700; padding: 11px 22px; border-radius: 6px;">
+              Gerar PDF da Proposta &amp; Iniciar Marco 01 →
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
+
+  </main>
+
+  <!-- CONTROLES DISCRETOS ESTILO KURE -->
+  <div class="deck-tools-left">
+    <button type="button" class="deck-tool-btn" id="btn-overview">Mapa (G)</button>
+    <button type="button" class="deck-tool-btn" id="btn-full">Tela Cheia (F)</button>
+    <button type="button" class="deck-tool-btn" id="btn-pdf">Salvar PDF</button>
+  </div>
+
+  <div class="deck-footer-ctrl">
+    <div class="deck-pill-nav">
+      <button type="button" class="deck-icon-btn" id="btn-prev" aria-label="Slide anterior">‹</button>
+      <span id="slide-counter">01 / 12</span>
+      <button type="button" class="deck-icon-btn" id="btn-next" aria-label="Próximo slide">›</button>
     </div>
   </div>
 
-  <!-- 4. macOS DOCK FLUTUANTE (CONTROLES DE NAVEGAÇÃO RESTRITOS) -->
-  <div class="mac-dock-container">
-    <nav class="mac-dock">
-      <button class="dock-btn" id="dockPrev" title="Slide Anterior" disabled>
-        <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        <span>Anterior</span>
-      </button>
-
-      <div class="dock-sep"></div>
-
-      <span class="dock-indicator" id="dockSlideIndicator">01 / 14</span>
-
-      <div class="dock-sep" id="dockSepNext"></div>
-
-      <button class="dock-btn" id="dockNext" title="Próximo Slide">
-        <span>Próximo</span>
-        <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-    </nav>
+  <!-- OVERLAY MAPA GERAL (TECLA G) -->
+  <div class="overview-overlay" id="overview" aria-hidden="true">
+    <div class="ov-head">
+      <div>
+        <span style="font-family: var(--f-mono); font-size: 11px; color: var(--azul); text-transform: uppercase;">Mapa Geral da Reunião</span>
+        <h2 style="font-size: 22px; margin-top: 2px;">Azul Viagens Matão · 12 Telas</h2>
+      </div>
+      <button type="button" class="deck-tool-btn" id="btn-close-ov">Fechar (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
   </div>
 
-  <!-- JAVASCRIPT: NAVEGAÇÃO RESTRITA, MAPA MENTAL CLARO, GESTOS MOBILE & GATE CHECKLIST -->
-  <script>
-    /* ============================================================
-       1. NAVEGAÇÃO DE SLIDES & REGRAS DE BLOQUEIO (SLIDE 12 GATE)
-    ============================================================ */
-    const slides = document.querySelectorAll('.deck-slide');
-    const total = slides.length;
-    let current = 0;
+  <!-- LIGHTBOX ZOOM PROVAS -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="Prova ampliada">
+  </div>
 
-    const currentSlideDisplay = document.getElementById('currentSlideDisplay');
-    const dockSlideIndicator = document.getElementById('dockSlideIndicator');
-    const dockPrev = document.getElementById('dockPrev');
-    const dockNext = document.getElementById('dockNext');
-    const dockSepNext = document.getElementById('dockSepNext');
-    const macClock = document.getElementById('macClock');
-    const macWindowBody = document.getElementById('macWindowBody');
-
-    // Relógio macOS Sonoma
-    function updateClock() {
-      const now = new Date();
-      let hours = now.getHours();
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12;
-      macClock.textContent = `${hours}:${minutes} ${ampm}`;
-    }
-    updateClock();
-    setInterval(updateClock, 10000);
-
-    function goToSlide(index) {
-      if (index < 0 || index >= total) return;
-      
-      // REGRA MANDATÓRIA: Bloqueio do Slide 12 -> 13 exceto pelo botão do pacto
-      if (current === 11 && index === 12 && !(pactState[1] && pactState[2] && pactState[3])) {
-        return;
-      }
-
-      slides[current].classList.remove('active');
-      current = index;
-      slides[current].classList.add('active');
-
-      const formattedNum = String(current + 1).padStart(2, '0');
-      currentSlideDisplay.textContent = formattedNum;
-      dockSlideIndicator.textContent = `${formattedNum} / ${String(total).padStart(2, '0')}`;
-
-      dockPrev.disabled = current === 0;
-
-      // Se for a tela 12 (index 11), ESCONDE O BOTÃO PRÓXIMO DO DOCK!
-      if (current === 11) {
-        dockNext.style.display = 'none';
-        dockSepNext.style.display = 'none';
-      } else {
-        dockNext.style.display = 'flex';
-        dockSepNext.style.display = 'block';
-
-        if (current === total - 1) {
-          dockNext.innerHTML = '<span>Concluir</span><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-          dockNext.title = 'Finalizar Apresentação';
-        } else {
-          dockNext.innerHTML = '<span>Próximo</span><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-          dockNext.title = 'Próximo Slide';
-        }
-      }
-
-      // Se for o slide do mapa mental (Slide 6, index 5), desenha as linhas claras
-      if (current === 5) {
-        setTimeout(drawMindmapLinesLight, 100);
-      }
-      
-      // Garante que o scroll suba para o topo no mobile
-      if (macWindowBody) {
-        macWindowBody.scrollTop = 0;
-      }
-      window.scrollTo(0, 0);
-    }
-
-    dockPrev.addEventListener('click', () => goToSlide(current - 1));
-    dockNext.addEventListener('click', () => {
-      if (current < total - 1) goToSlide(current + 1);
-    });
-
-    // Navegação por teclado
-    document.addEventListener('keydown', (e) => {
-      // Bloqueia avanço por teclado na tela 12
-      if (current === 11 && (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ')) {
-        e.preventDefault();
-        return;
-      }
-
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        goToSlide(current + 1);
-      }
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        e.preventDefault();
-        goToSlide(current - 1);
-      }
-    });
-
-    // SUPORTE A GESTOS TOUCH (SWIPE MOBILE)
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchEndX = 0;
-    let touchEndY = 0;
-
-    document.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    document.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      touchEndY = e.changedTouches[0].screenY;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      const diffX = touchEndX - touchStartX;
-      const diffY = touchEndY - touchStartY;
-      
-      if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY)) {
-        if (diffX < 0) {
-          if (current === 11 && !(pactState[1] && pactState[2] && pactState[3])) {
-            return;
-          }
-          goToSlide(current + 1);
-        } else {
-          goToSlide(current - 1);
-        }
-      }
-    }
-
-    /* ============================================================
-       2. MAPA MENTAL EM TEMA CLARO COM CURVAS BÉZIER SVG
-    ============================================================ */
-    function toggleMindNodeLight(nodeKey, el) {
-      const col = document.getElementById(`childrenLight_${nodeKey}`);
-      const pillar = el || document.getElementById(`pillarLight${nodeKey.replace('p', '')}`);
-      if (col) col.classList.toggle('open');
-      if (pillar) pillar.classList.toggle('expanded');
-      drawMindmapLinesLight();
-    }
-
-    function expandAllMindmapLight() {
-      ['p1', 'p2', 'p3', 'p4'].forEach((key, idx) => {
-        const col = document.getElementById(`childrenLight_${key}`);
-        const pillar = document.getElementById(`pillarLight${idx+1}`);
-        if (col && pillar) {
-          col.classList.add('open');
-          pillar.classList.add('expanded');
-        }
-      });
-      drawMindmapLinesLight();
-    }
-
-    function collapseAllMindmapLight() {
-      ['p1', 'p2', 'p3', 'p4'].forEach((key, idx) => {
-        const col = document.getElementById(`childrenLight_${key}`);
-        const pillar = document.getElementById(`pillarLight${idx+1}`);
-        if (col && pillar) {
-          col.classList.remove('open');
-          pillar.classList.remove('expanded');
-        }
-      });
-      drawMindmapLinesLight();
-    }
-
-    function drawMindmapLinesLight() {
-      const svg = document.getElementById('mindmapSvgLight');
-      const canvas = document.getElementById('mindmapCanvasLight');
-      if (!svg || !canvas) return;
-
-      const canvasRect = canvas.getBoundingClientRect();
-      if (canvasRect.width === 0 || canvasRect.height === 0) return;
-
-      const fullWidth = Math.max(canvas.scrollWidth, canvasRect.width);
-      const fullHeight = Math.max(canvas.scrollHeight, canvasRect.height);
-
-      svg.style.width = fullWidth + 'px';
-      svg.style.height = fullHeight + 'px';
-      svg.setAttribute('viewBox', `0 0 ${fullWidth} ${fullHeight}`);
-      svg.innerHTML = '';
-
-      const root = document.getElementById('mmRootLight');
-      if (!root) return;
-      const rootRect = root.getBoundingClientRect();
-      const xRoot = (rootRect.right - canvasRect.left) + canvas.scrollLeft;
-      const yRoot = (rootRect.top + rootRect.height / 2 - canvasRect.top) + canvas.scrollTop;
-
-      ['p1', 'p2', 'p3', 'p4'].forEach((key, idx) => {
-        const pillar = document.getElementById(`pillarLight${idx+1}`);
-        if (!pillar) return;
-
-        const pRect = pillar.getBoundingClientRect();
-        const xPillarLeft = (pRect.left - canvasRect.left) + canvas.scrollLeft;
-        const yPillar = (pRect.top + pRect.height / 2 - canvasRect.top) + canvas.scrollTop;
-        const xPillarRight = (pRect.right - canvasRect.left) + canvas.scrollLeft;
-
-        const colors = ['#0052CC', '#10B981', '#8B5CF6', '#F59E0B'];
-        const color = colors[idx];
-
-        const pathRootToPillar = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const cx1 = xRoot + (xPillarLeft - xRoot) * 0.5;
-        const cx2 = xPillarLeft - (xPillarLeft - xRoot) * 0.5;
-        pathRootToPillar.setAttribute('d', `M ${xRoot} ${yRoot} C ${cx1} ${yRoot}, ${cx2} ${yPillar}, ${xPillarLeft} ${yPillar}`);
-        pathRootToPillar.setAttribute('stroke', color);
-        pathRootToPillar.setAttribute('stroke-width', '2');
-        pathRootToPillar.setAttribute('fill', 'none');
-        pathRootToPillar.setAttribute('opacity', '0.65');
-        svg.appendChild(pathRootToPillar);
-
-        const col = document.getElementById(`childrenLight_${key}`);
-        if (col && col.classList.contains('open')) {
-          const leaves = col.querySelectorAll('.mm-leaf-node-light');
-          leaves.forEach(leaf => {
-            const lRect = leaf.getBoundingClientRect();
-            const xLeaf = (lRect.left - canvasRect.left) + canvas.scrollLeft;
-            const yLeaf = (lRect.top + lRect.height / 2 - canvasRect.top) + canvas.scrollTop;
-
-            const pathPillarToLeaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            const clx1 = xPillarRight + (xLeaf - xPillarRight) * 0.5;
-            const clx2 = xLeaf - (xLeaf - xPillarRight) * 0.5;
-            pathPillarToLeaf.setAttribute('d', `M ${xPillarRight} ${yPillar} C ${clx1} ${yPillar}, ${clx2} ${yLeaf}, ${xLeaf} ${yLeaf}`);
-            pathPillarToLeaf.setAttribute('stroke', color);
-            pathPillarToLeaf.setAttribute('stroke-width', '1.5');
-            pathPillarToLeaf.setAttribute('fill', 'none');
-            pathPillarToLeaf.setAttribute('stroke-dasharray', '3 3');
-            pathPillarToLeaf.setAttribute('opacity', '0.8');
-            svg.appendChild(pathPillarToLeaf);
-          });
-        }
-      });
-    }
-
-    window.addEventListener('resize', () => {
-      if (current === 5) drawMindmapLinesLight();
-    });
-
-    /* ============================================================
-       3. SIMULAÇÃO WHATSAPP COM 3 CLIENTES REAIS (CADÊNCIA HUMANA)
-    ============================================================ */
-    const chatData = {
-      juliana: {
-        name: "Juliana Mendes",
-        initials: "JM",
-        avatarBg: "#DBEAFE",
-        avatarColor: "#1E40AF",
-        messages: [
-          { sender: "client", time: "10:14", text: "Olá, vi a publicação do pacote para Porto Seguro em 10x de R$ 349. Como funciona?" },
-          { sender: "sofia", time: "10:14", text: "Olá, bom dia! Tudo bem com você?" },
-          { sender: "sofia", time: "10:14", text: "Meu nome é Sofia, sou da equipe de consultoria da Azul Viagens aqui da loja." },
-          { sender: "sofia", time: "10:15", text: "Esse pacote de Porto Seguro está com uma condição excelente mesmo, com aéreo saindo da nossa região e hotel já incluso." },
-          { sender: "sofia", time: "10:15", text: "Para eu já consultar os melhores voos disponíveis no sistema para você: viajariam quantos adultos e crianças?" },
-          { sender: "client", time: "10:16", text: "Seriam 2 adultos e 1 filho pequeno." },
-          { sender: "sofia", time: "10:16", text: "Perfeito. Qual é a idade do seu filho?" },
-          { sender: "sofia", time: "10:16", text: "Te pergunto isso porque dependendo da idade nós conseguimos gratuidade ou tarifa especial no hotel parceiro da Azul." },
-          { sender: "client", time: "10:17", text: "Ele tem 6 anos. A gente queria ir nas férias de julho, uma semana." },
-          { sender: "sofia", time: "10:17", text: "Excelente. Com 6 anos nós temos tarifas bem diferenciadas nos hotéis familiares." },
-          { sender: "sofia", time: "10:18", text: "Vocês têm preferência por um hotel mais perto do centro e das praias para passear, ou preferem o modelo de resort com as refeições já incluídas para relaxar?" },
-          { sender: "client", time: "10:19", text: "Acho que preferimos resort com tudo incluso para não ter dor de cabeça com comida. Fica em torno de quanto?" },
-          { sender: "sofia", time: "10:20", text: "No sistema da Azul, pacotes de resort all-inclusive em Porto Seguro com aéreo para 2 adultos e 1 criança em julho costumam ficar em torno de 10 parcelas de R$ 620 a R$ 740 para a família toda, já com bagagens e traslados inclusos." },
-          { sender: "sofia", time: "10:20", text: "Já organizei aqui todos os dados da sua viagem e os parâmetros que você me passou." },
-          { sender: "sofia", time: "10:21", text: "A Maristela, nossa especialista em emissões aqui da agência, acabou de receber a sua ficha no painel e já está separando os 2 melhores resorts com os melhores horários de voo para te mandar a cotação oficial agora." },
-          { sender: "sofia", time: "10:21", text: "Qual é o melhor número para ela te enviar os detalhes ou te ligar em instantes?" },
-          { sender: "client", time: "10:22", text: "Pode ser por este WhatsApp mesmo! Vou aguardar o contato da Maristela." }
-        ]
-      },
-      roberto: {
-        name: "Roberto Castro",
-        initials: "RC",
-        avatarBg: "#FEE2E2",
-        avatarColor: "#991B1B",
-        messages: [
-          { sender: "client", time: "14:02", text: "Boa tarde! Vocês montam pacote de Lua de Mel para a Europa?" },
-          { sender: "client", time: "14:03", text: "Queríamos Paris e Itália para setembro" },
-          { sender: "sofia", time: "14:03", text: "Olá Roberto, boa tarde! Parabéns pelo casamento!" },
-          { sender: "sofia", time: "14:03", text: "Aqui é a Sofia da consultoria da Azul Viagens de Matão." },
-          { sender: "sofia", time: "14:04", text: "Montamos sim, é um dos roteiros mais procurados e inesquecíveis da Europa." },
-          { sender: "sofia", time: "14:04", text: "Setembro é perfeito: clima ameno e cidades menos lotadas." },
-          { sender: "sofia", time: "14:05", text: "Quantos dias vocês pretendem ficar no total da viagem?" },
-          { sender: "client", time: "14:06", text: "Por volta de 12 a 14 dias" },
-          { sender: "client", time: "14:07", text: "Na Itália pensamos em Roma e Florença" },
-          { sender: "sofia", time: "14:08", text: "Excelente combinação! Dá para fazer Paris (4 noites), Florença (3 noites) e Roma (4 noites)." },
-          { sender: "sofia", time: "14:08", text: "A Azul tem bloqueios aéreos com conexões bem rápidas para a Europa." },
-          { sender: "sofia", time: "14:09", text: "Já compilei todo o briefing da Lua de Mel de vocês." },
-          { sender: "sofia", time: "14:10", text: "A Maristela tem muita experiência com emissões Europa e vai desenhar o itinerário ideal com trens inclusos." },
-          { sender: "sofia", time: "14:10", text: "Ela já tá montando a prévia. Prefere receber a proposta por aqui ou dar um pulo aqui na loja pra tomar um café com a gente?" },
-          { sender: "client", time: "14:11", text: "Pode mandar por aqui primeiro, por favor. Se der certo a gente passa aí pra assinar" },
-          { sender: "sofia", time: "14:12", text: "Combinadíssimo Roberto! Ela já vai te chamar aqui com a proposta detalhada." }
-        ]
-      },
-      aline: {
-        name: "Aline Pereira",
-        initials: "AP",
-        avatarBg: "#FEF3C7",
-        avatarColor: "#92400E",
-        messages: [
-          { sender: "client", time: "16:20", text: "Olá, boa tarde! Tudo bem?" },
-          { sender: "client", time: "16:20", text: "Ainda tem cabine pra cruzeiro de Réveillon saindo de Santos?" },
-          { sender: "client", time: "16:21", text: "Tô vendo com um grupo de amigas e tá quase tudo esgotado na internet" },
-          { sender: "sofia", time: "16:21", text: "Oi Aline, tudo ótimo por aqui!" },
-          { sender: "sofia", time: "16:21", text: "Aqui é a Sofia da Azul Viagens Matão." },
-          { sender: "sofia", time: "16:22", text: "Réveillon realmente voa, mas a Azul tem bloqueios de cabines garantidas com as melhores companhias." },
-          { sender: "sofia", time: "16:22", text: "Quantas pessoas seriam no total?" },
-          { sender: "client", time: "16:23", text: "Somos 4 amigas. Queriamos ficar na mesma cabine se desse ou em duas duplas" },
-          { sender: "sofia", time: "16:24", text: "Consigo sim! Temos opções com varanda ou externa com taxas e todas as refeições inclusas." },
-          { sender: "sofia", time: "16:24", text: "Vocês preferem cabine quádrupla pra baratear o custo por pessoa?" },
-          { sender: "client", time: "16:25", text: "Isso, quádrupla seria perfeito! Dá pra parcelar em quantas vezes?" },
-          { sender: "sofia", time: "16:26", text: "Dá pra fazer em até 10x sem juros no cartão, ou até 12x dependendo da bandeira." },
-          { sender: "sofia", time: "16:26", text: "Como os bloqueios de fim de ano viram rápido, já travei aqui as opções disponíveis no sistema." },
-          { sender: "sofia", time: "16:27", text: "A Maristela tá gerando os valores exatos de cada cabine agora pra te mandar." },
-          { sender: "client", time: "16:28", text: "Nossa, que alívio! Me manda que já passo pras meninas no grupo" },
-          { sender: "sofia", time: "16:28", text: "Maravilha Aline! Em 3 minutos a Maristela te envia o comparativo completo por aqui." }
-        ]
-      }
-    };
-
-    function renderMessages(chatKey) {
-      const chat = chatData[chatKey];
-      const box = document.getElementById('waMessagesBox');
-      const avatar = document.getElementById('waHeaderAvatar');
-      const name = document.getElementById('waHeaderName');
-
-      avatar.textContent = chat.initials;
-      avatar.style.background = chat.avatarBg;
-      avatar.style.color = chat.avatarColor;
-      name.textContent = chat.name;
-
-      box.innerHTML = '';
-      chat.messages.forEach(msg => {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `wa-msg wa-msg--${msg.sender}`;
-        const checks = msg.sender === 'sofia' ? ' <span class="wa-check"><svg width="14" height="10" viewBox="0 0 16 11" fill="none" style="vertical-align: 0px; margin-left: 2px;"><path d="M11 1.5L5.5 7L3 4.5L1.5 6L5.5 10L12.5 3L11 1.5Z" fill="#53BDEB"/><path d="M14.5 1.5L9 7L8.2 6.2L7.2 7.2L9 9L16 2L14.5 1.5Z" fill="#53BDEB"/></svg></span>' : '';
-        msgDiv.innerHTML = `${msg.text}<div class="wa-msg-meta">${msg.time}${checks}</div>`;
-        box.appendChild(msgDiv);
-      });
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function switchChat(chatKey) {
-      document.querySelectorAll('.wa-chat-item').forEach(el => el.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      renderMessages(chatKey);
-    }
-    renderMessages('juliana');
-
-    /* ============================================================
-       4. O PACTO DE COMPROMETIMENTO (GATE CHECKLIST)
-    ============================================================ */
-    const pactState = { 1: false, 2: false, 3: false };
-
-    function togglePact(itemNum) {
-      pactState[itemNum] = !pactState[itemNum];
-      const itemEl = document.getElementById(`pactItem${itemNum}`);
-      const iconEl = document.getElementById(`checkIcon${itemNum}`);
-
-      if (pactState[itemNum]) {
-        itemEl.classList.add('checked');
-        iconEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-      } else {
-        itemEl.classList.remove('checked');
-        iconEl.innerHTML = '';
-      }
-
-      checkPactUnlocked();
-    }
-
-    function checkPactUnlocked() {
-      const btn = document.getElementById('pactBtnUnlock');
-      const allChecked = pactState[1] && pactState[2] && pactState[3];
-
-      if (allChecked) {
-        btn.classList.remove('locked');
-        btn.classList.add('unlocked');
-        btn.innerHTML = '<span>ACORDO FIRMADO · REVELAR CONDIÇÃO ESPECIAL DE HOJE →</span>';
-      } else {
-        btn.classList.remove('unlocked');
-        btn.classList.add('locked');
-        btn.innerHTML = '<span>Marque os 3 Acordos Acima para Liberar a Proposta</span>';
-      }
-    }
-
-    function proceedToPrice() {
-      if (pactState[1] && pactState[2] && pactState[3]) {
-        goToSlide(12); // Navega para o Slide 13 (index 12)
-      }
-    }
-
-    function showThankYou() {
-      document.getElementById('thankyouBox').style.display = 'block';
-    }
-  </script>
+  <script src="./assets/deck.js"></script>
 </body>
 </html>
