@@ -134,7 +134,7 @@
     state = { destino: null, periodo: null, adultos: null, criancas: null, estilo: null, askedStyle: false };
     if (waPresence) waPresence.textContent = "online";
     if (chatBox) {
-      chatBox.innerHTML = "";
+      chatBox.innerHTML = `<div class="wa-date-pill">HOJE</div>`;
       addBubble("Oi! Aqui é da Azul Viagens Matão. Você já tem algum destino ou feriado em mente para cotarmos agora?", "agent");
     }
     syncCRM();
